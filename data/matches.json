@@ -131,5 +131,123 @@
         ]
       }
     ]
+  },
+  {
+    "id": "2026-12-06-m2",
+    "date": "2026-12-06",
+    "teamA": {
+      "name": "Team Soham D",
+      "players": ["Soham D", "Aniket P", "Aniket I", "Omkar D", "Siddharth"]
+    },
+    "teamB": {
+      "name": "Team Shantanu T",
+      "players": ["Shantanu T", "Soham P", "Tanish", "Anuj", "Mrumay"]
+    },
+    "result": "Team Shantanu T won by 5 wickets",
+    "innings": [
+      {
+        "team": "Team Soham D",
+        "runs": 57,
+        "wickets": 2,
+        "overs": 4,
+        "batting": [
+          {
+            "player": "Aniket P",
+            "runs": 36,
+            "balls": 13,
+            "fours": 1,
+            "sixes": 4,
+            "out": true,
+            "dismissal": {
+              "type": "caught",
+              "bowler": "Mrumay",
+              "fielder": "Anuj"
+            }
+          },
+          {
+            "player": "Aniket I",
+            "runs": 10,
+            "balls": 4,
+            "fours": 0,
+            "sixes": 1,
+            "out": true,
+            "dismissal": {
+              "type": "caught",
+              "bowler": "Soham P",
+              "fielder": "Shantanu T"
+            }
+          },
+          {
+            "player": "Omkar D",
+            "runs": 2,
+            "balls": 2,
+            "fours": 0,
+            "sixes": 0,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Siddharth",
+            "runs": 2,
+            "balls": 5,
+            "fours": 0,
+            "sixes": 0,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Anuj", "overs": 1, "runs": 24, "wickets": 0 },
+          { "player": "Tanish", "overs": 1, "runs": 16, "wickets": 0 },
+          { "player": "Soham P", "overs": 1, "runs": 12, "wickets": 1 },
+          { "player": "Mrumay", "overs": 1, "runs": 5, "wickets": 1 }
+        ]
+      },
+      {
+        "team": "Team Shantanu T",
+        "runs": 58,
+        "wickets": 1,
+        "overs": 3.1,
+        "batting": [
+          {
+            "player": "Shantanu T",
+            "runs": 38,
+            "balls": 9,
+            "fours": 0,
+            "sixes": 6,
+            "out": true,
+            "dismissal": {
+              "type": "caught",
+              "bowler": "Siddharth",
+              "fielder": "Aniket I"
+            }
+          },
+          {
+            "player": "Soham P",
+            "runs": 5,
+            "balls": 8,
+            "fours": 0,
+            "sixes": 0,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Tanish",
+            "runs": 9,
+            "balls": 3,
+            "fours": 0,
+            "sixes": 1,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Omkar D", "overs": 1, "runs": 5, "wickets": 0 },
+          { "player": "Soham D", "overs": 1, "runs": 36, "wickets": 0 },
+          { "player": "Siddharth", "overs": 1, "runs": 14, "wickets": 1 },
+          { "player": "Aniket I", "overs": 0.1, "runs": 3, "wickets": 0 }
+        ]
+      }
+    ]
   }
 ]

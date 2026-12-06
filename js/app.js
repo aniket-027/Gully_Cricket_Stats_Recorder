@@ -778,11 +778,54 @@
           <p class="slide-text">${esc(wrap.personality.reason)}</p>
         </article>
 
-        <article class="wrap-slide slide-danger">
-          <div class="slide-step">Slide 7 of 10 &bull; Rivalries</div>
-          <div class="slide-title">Nemesis &amp; Favorite Victim</div>
-          <p class="slide-text"><strong>Your Nemesis (Got You Out Most):</strong> ${esc(nemesisText)}</p>
-          <p class="slide-text" style="margin-top:0.5rem;"><strong>Your Bunny (You Dismissed Most):</strong> ${esc(victimText)}</p>
+      <article class="wrap-slide slide-danger">
+          <div class="slide-step">Slide 7 of 10 &bull; Rivalries &amp; Matchups</div>
+          <div class="slide-title">Head-to-Head Battles</div>
+          <div class="award-list">
+            <div class="award-row">
+              <span class="award-label">Nemesis (Got You Out)</span>
+              <span class="award-winner">${esc(nemesisText)}</span>
+            </div>
+            <div class="award-row">
+              <span class="award-label">Your Bunny (You Dismissed)</span>
+              <span class="award-winner">${esc(victimText)}</span>
+            </div>
+            <div class="award-row">
+              <span class="award-label">Most Runs Scored Against</span>
+              <span class="award-winner">${
+                wrap.mostRunsAgainst
+                  ? esc(`${wrap.mostRunsAgainst.name} (${wrap.mostRunsAgainst.runs} runs in ${wrap.mostRunsAgainst.innings} inn)`)
+                  : "-"
+              }</span>
+            </div>
+            <div class="award-row">
+              <span class="award-label">Least Runs Scored Against</span>
+              <span class="award-winner">${
+                wrap.leastRunsAgainst
+                  ? esc(`${wrap.leastRunsAgainst.name} (${wrap.leastRunsAgainst.avgDisplay} avg in ${wrap.leastRunsAgainst.innings} inn)`)
+                  : "-"
+              }</span>
+            </div>
+            <div class="award-row">
+              <span class="award-label">Conceded Most Against</span>
+              <span class="award-winner">${
+                wrap.mostExpensiveAgainst
+                  ? esc(`${wrap.mostExpensiveAgainst.name} (${wrap.mostExpensiveAgainst.econDisplay} econ, ${wrap.mostExpensiveAgainst.runs}r)`)
+                  : "-"
+              }</span>
+            </div>
+            <div class="award-row">
+              <span class="award-label">Most Economical Against</span>
+              <span class="award-winner">${
+                wrap.mostEconomicalAgainst
+                  ? esc(`${wrap.mostEconomicalAgainst.name} (${wrap.mostEconomicalAgainst.econDisplay} econ, ${wrap.mostEconomicalAgainst.runs}r)`)
+                  : "-"
+              }</span>
+            </div>
+          </div>
+          <p class="slide-subtext" style="margin-top:0.65rem;">
+            Runs &amp; economy matchups are based on innings where you faced each other (scorecards don't track ball-by-ball).
+          </p>
         </article>
 
         <article class="wrap-slide slide-cyan">

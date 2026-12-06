@@ -7,7 +7,11 @@
   let cachedStats = null;
   let showFantasyColumn = false;
 
-  // Escape HTML to prevent injection from player/team names
+  // Sort states for leaderboards
+  let batSort = { key: "runs", dir: "desc" };
+  let bowlSort = { key: "wickets", dir: "desc" };
+  let fpSort = { key: "fantasyPoints", dir: "desc" };
+
   function esc(str) {
     return String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -37,29 +41,61 @@
     const d = bat.dismissal;
     if (!d) return "out";
     switch (d.type) {
-      case "caught":
-        return `c ${d.fielder || "?"} b ${d.bowler || "?"}`;
-      case "bowled":
-        return `b ${d.bowler || "?"}`;
-      case "lbw":
-        return `lbw b ${d.bowler || "?"}`;
-      case "stumped":
-        return `st ${d.fielder || "?"} b ${d.bowler || "?"}`;
-      case "runout":
-        return d.fielder ? `run out (${d.fielder})` : "run out";
-      case "hitwicket":
-        return `hit wicket b ${d.bowler || "?"}`;
-      default:
-        return d.type || "out";
+      case "caught": return `c ${d.fielder || "?"} b ${d.bowler || "?"}`;
+      case "bowled": return `b ${d.bowler || "?"}`;
+      case "lbw": return `lbw b ${d.bowler || "?"}`;
+      case "stumped": return `st ${d.fielder || "?"} b ${d.bowler || "?"}`;
+      case "runout": return d.fielder ? `run out (${d.fielder})` : "run out";
+      case "hitwicket": return `hit wicket b ${d.bowler || "?"}`;
+      default: return d.type || "out";
     }
   }
 
   function updateNavHighlight(route) {
     document.querySelectorAll(".nav-link").forEach((link) => {
       const target = link.getAttribute("data-route");
-      const isMatch =
-        target === route || (target === "matches" && route === "match");
+      const isMatch = target === route || (target === "matches" && route === "match");
       link.classList.toggle("active", isMatch);
+    });
+  }
+
+  /**
+   * Generic sorter helper for table rows.
+   */
+  function sortList(list, sortState) {
+    const { key, dir } = sortState;
+    const mult = dir === "asc" ? 1 : -1;
+    return [...list].sort((a, b) => {
+      if (key === "name") return a.name.localeCompare(b.name) * mult;
+      const valA = a[key] ?? 0;
+      const valB = b[key] ?? 0;
+      if (valA === valB) return a.name.localeCompare(b.name);
+      return (valA - valB) * mult;
+    });
+  }
+
+  function thSort(tableType, key, label, sortState) {
+    const isSorted = sortState.key === key;
+    const arrow = isSorted ? (sortState.dir === "asc" ? "▲" : "▼") : "";
+    return `<th class="sortable ${isSorted ? "sorted" : ""}" data-table="${tableType}" data-key="${key}">${label}<span class="sort-arrow">${arrow}</span></th>`;
+  }
+
+  function attachSortHandlers(rerenderFn) {
+    appEl.querySelectorAll("th.sortable").forEach((th) => {
+      th.addEventListener("click", () => {
+        const table = th.getAttribute("data-table");
+        const key = th.getAttribute("data-key");
+        let state = table === "bat" ? batSort : table === "bowl" ? bowlSort : fpSort;
+
+        if (state.key === key) {
+          state.dir = state.dir === "desc" ? "asc" : "desc";
+        } else {
+          state.key = key;
+          // Default ascending for economy & name, descending for everything else
+          state.dir = key === "economyNum" || key === "name" ? "asc" : "desc";
+        }
+        rerenderFn();
+      });
     });
   }
 
@@ -70,7 +106,10 @@
     updateNavHighlight("leaderboard");
     const { groupTotals, battingLeaderboard, bowlingLeaderboard } = cachedStats;
 
-    const batRows = battingLeaderboard
+    const sortedBat = sortList(battingLeaderboard, batSort);
+    const sortedBowl = sortList(bowlingLeaderboard, bowlSort);
+
+    const batRows = sortedBat
       .map(
         (p) => `
         <tr>
@@ -86,7 +125,7 @@
       )
       .join("");
 
-    const bowlRows = bowlingLeaderboard
+    const bowlRows = sortedBowl
       .map(
         (p) => `
         <tr>
@@ -103,7 +142,7 @@
 
     appEl.innerHTML = `
       <h1 class="page-title">All-Time Leaderboard</h1>
-      <p class="page-subtitle">Tap any player's name to view their full profile.</p>
+      <p class="page-subtitle">Tap any player for their profile, or tap any column header to sort.</p>
 
       <h2 class="section-heading">Group Totals</h2>
       <div class="tile-grid">
@@ -116,18 +155,19 @@
       </div>
 
       <h2 class="section-heading">Batting Leaderboard</h2>
+      <div class="sort-hint">Tap column headers to sort by Runs, Avg, SR, 4s, or 6s</div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Player</th>
-              <th>Inn</th>
-              <th>Runs</th>
-              <th>HS</th>
-              <th>Avg</th>
-              <th>SR</th>
-              <th>4s</th>
-              <th>6s</th>
+              ${thSort("bat", "name", "Player", batSort)}
+              ${thSort("bat", "battingInnings", "Inn", batSort)}
+              ${thSort("bat", "runs", "Runs", batSort)}
+              ${thSort("bat", "highestScore", "HS", batSort)}
+              ${thSort("bat", "battingAvgNum", "Avg", batSort)}
+              ${thSort("bat", "strikeRateNum", "SR", batSort)}
+              ${thSort("bat", "fours", "4s", batSort)}
+              ${thSort("bat", "sixes", "6s", batSort)}
             </tr>
           </thead>
           <tbody>
@@ -137,17 +177,18 @@
       </div>
 
       <h2 class="section-heading">Bowling Leaderboard</h2>
+      <div class="sort-hint">Tap column headers to sort by Wickets, Economy, Overs, or Best</div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Player</th>
-              <th>Inn</th>
-              <th>Overs</th>
-              <th>Runs</th>
-              <th>Wkts</th>
-              <th>Econ</th>
-              <th>Best</th>
+              ${thSort("bowl", "name", "Player", bowlSort)}
+              ${thSort("bowl", "bowlingInnings", "Inn", bowlSort)}
+              ${thSort("bowl", "ballsBowled", "Overs", bowlSort)}
+              ${thSort("bowl", "runsConceded", "Runs", bowlSort)}
+              ${thSort("bowl", "wickets", "Wkts", bowlSort)}
+              ${thSort("bowl", "economyNum", "Econ", bowlSort)}
+              ${thSort("bowl", "bestBowlingScore", "Best", bowlSort)}
             </tr>
           </thead>
           <tbody>
@@ -156,10 +197,59 @@
         </table>
       </div>
     `;
+
+    attachSortHandlers(renderLeaderboard);
   }
 
   /* ==========================
-     VIEW 2: MATCHES LIST
+     VIEW 2: FANTASY LEADERBOARD
+     ========================== */
+  function renderFantasy() {
+    updateNavHighlight("fantasy");
+    const sortedFp = sortList(cachedStats.fantasyLeaderboard, fpSort);
+
+    const rows = sortedFp
+      .map(
+        (p, idx) => `
+        <tr>
+          <td>${idx + 1}. ${playerLink(p.name)}</td>
+          <td>${p.matches}</td>
+          <td class="fp-col">${p.fantasyPoints}</td>
+          <td>${esc(p.avgFP)}</td>
+          <td>${p.bestMatchFP}</td>
+          <td class="num-strong">${p.potmCount}</td>
+        </tr>`
+      )
+      .join("");
+
+    appEl.innerHTML = `
+      <h1 class="page-title">Fantasy Leaderboard</h1>
+      <p class="page-subtitle">All-time cumulative fantasy points across batting, bowling, fielding, and participation. Tap headers to sort.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              ${thSort("fp", "name", "Player", fpSort)}
+              ${thSort("fp", "matches", "Mat", fpSort)}
+              ${thSort("fp", "fantasyPoints", "Total FP", fpSort)}
+              ${thSort("fp", "avgFPNum", "Avg / Mat", fpSort)}
+              ${thSort("fp", "bestMatchFP", "Best Match", fpSort)}
+              ${thSort("fp", "potmCount", "POTM", fpSort)}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows || `<tr><td colspan="6">No fantasy records yet.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    attachSortHandlers(renderFantasy);
+  }
+
+  /* ==========================
+     VIEW 3: MATCHES & SERIES
      ========================== */
   function renderMatches() {
     updateNavHighlight("matches");
@@ -175,6 +265,19 @@
     const groupsHtml = sortedDates
       .map((date) => {
         const dayMatches = grouped[date];
+        const seriesList = CricketStats.computeDaySeries(dayMatches);
+
+        const seriesRows = seriesList
+          .map((s) => {
+            const tieNote = s.ties > 0 ? ` (${s.ties} tied)` : "";
+            return `
+              <div class="series-row">
+                <span>${esc(s.team1)} vs ${esc(s.team2)}${tieNote}</span>
+                <span class="series-score-badge">${s.wins1} – ${s.wins2}</span>
+              </div>`;
+          })
+          .join("");
+
         const cards = dayMatches
           .map((m, idx) => {
             const inn1 = m.innings && m.innings[0];
@@ -197,6 +300,10 @@
         return `
           <section class="date-group">
             <h2 class="date-heading">${esc(formatDateReadable(date))} (${dayMatches.length} ${dayMatches.length === 1 ? "Match" : "Matches"})</h2>
+            <div class="series-box">
+              <div class="series-label">Day Series Scoreboard</div>
+              <div class="series-rows">${seriesRows}</div>
+            </div>
             <div class="match-list">${cards}</div>
           </section>`;
       })
@@ -204,13 +311,13 @@
 
     appEl.innerHTML = `
       <h1 class="page-title">Matches</h1>
-      <p class="page-subtitle">Grouped by match day, newest first. Tap a match for the full scorecard.</p>
+      <p class="page-subtitle">Grouped by match day with series tally. Tap any match for the full scorecard.</p>
       ${groupsHtml || `<div class="status-box"><p>No matches found in data/matches.json.</p></div>`}
     `;
   }
 
   /* ==========================
-     VIEW 3: FULL SCORECARD
+     VIEW 4: FULL SCORECARD
      ========================== */
   function renderScorecard(matchId) {
     updateNavHighlight("match");
@@ -231,8 +338,7 @@
       .map((inn) => {
         const batRows = (inn.batting || [])
           .map((bat) => {
-            const sr =
-              bat.balls > 0 ? ((bat.runs / bat.balls) * 100).toFixed(1) : "-";
+            const sr = bat.balls > 0 ? ((bat.runs / bat.balls) * 100).toFixed(1) : "-";
             const notOutMark = bat.out ? "" : "*";
             const fp = CricketStats.calcBattingFantasy(bat);
             return `
@@ -254,8 +360,7 @@
         const bowlRows = (inn.bowling || [])
           .map((bw) => {
             const balls = CricketStats.oversToBalls(bw.overs);
-            const econ =
-              balls > 0 ? (bw.runs / (balls / 6)).toFixed(2) : "-";
+            const econ = balls > 0 ? (bw.runs / (balls / 6)).toFixed(2) : "-";
             const fp = CricketStats.calcBowlingFantasy(bw);
             return `
               <tr>
@@ -315,12 +420,9 @@
       })
       .join("");
 
-    // Full Match Fantasy Leaderboard (shown when Fantasy Points toggle is ON)
     let fantasySummaryHtml = "";
     if (showFantasyColumn) {
-      const sortedFp = Object.values(fantasy.byPlayer).sort(
-        (a, b) => b.total - a.total
-      );
+      const sortedFp = Object.values(fantasy.byPlayer).sort((a, b) => b.total - a.total);
       const fpRows = sortedFp
         .map(
           (f) => `
@@ -379,16 +481,14 @@
       ${fantasySummaryHtml}
     `;
 
-    document
-      .getElementById("toggleFantasy")
-      .addEventListener("change", (e) => {
-        showFantasyColumn = e.target.checked;
-        renderScorecard(matchId);
-      });
+    document.getElementById("toggleFantasy").addEventListener("change", (e) => {
+      showFantasyColumn = e.target.checked;
+      renderScorecard(matchId);
+    });
   }
 
   /* ==========================
-     VIEW 4: PLAYER PROFILE
+     VIEW 5: PLAYER PROFILE
      ========================== */
   function renderPlayer(playerName) {
     updateNavHighlight("");
@@ -462,7 +562,7 @@
   }
 
   /* ==========================
-     VIEW 5: YEARLY WRAP
+     VIEW 6: YEARLY WRAP
      ========================== */
   function renderWrap(selectedYear, selectedPlayer) {
     updateNavHighlight("wrap");
@@ -495,10 +595,7 @@
       .join("");
 
     const playerOptions = playersInYear
-      .map(
-        (name) =>
-          `<option value="${esc(name)}" ${name === playerName ? "selected" : ""}>${esc(name)}</option>`
-      )
+      .map((name) => `<option value="${esc(name)}" ${name === playerName ? "selected" : ""}>${esc(name)}</option>`)
       .join("");
 
     const teammateText =
@@ -511,13 +608,28 @@
         ? `${wrap.topOpponent.names.join(", ")} (${wrap.topOpponent.count} ${wrap.topOpponent.count === 1 ? "match" : "matches"})`
         : "None recorded";
 
+    const nemesisText =
+      wrap.nemesis.count > 0
+        ? `${wrap.nemesis.names.join(", ")} (dismissed you ${wrap.nemesis.count} ${wrap.nemesis.count === 1 ? "time" : "times"})`
+        : "Nobody — you've stayed unbeaten against bowlers!";
+
+    const victimText =
+      wrap.favoriteVictim.count > 0
+        ? `${wrap.favoriteVictim.names.join(", ")} (you got them out ${wrap.favoriteVictim.count} ${wrap.favoriteVictim.count === 1 ? "time" : "times"})`
+        : "No bowling dismissals recorded yet.";
+
+    const synergyHtml = wrap.bestSynergy
+      ? `<div class="slide-big">${esc(wrap.bestSynergy.name)}</div>
+         <p class="slide-text"><strong>${wrap.bestSynergy.winPct}% win rate</strong> together (${wrap.bestSynergy.wins}/${wrap.bestSynergy.matches} won) &bull; You average <strong>${wrap.bestSynergy.avgFP} FP</strong> when teamed up.</p>`
+      : `<p class="slide-text">Play more matches to unlock your best synergy partner!</p>`;
+
     const bestDayText = wrap.bestDay
       ? `On ${formatDateReadable(wrap.bestDay.date)}: ${wrap.bestDay.runs} runs, ${wrap.bestDay.wickets} wicket${wrap.bestDay.wickets === 1 ? "" : "s"}`
       : "No matches recorded";
 
     appEl.innerHTML = `
       <h1 class="page-title">${esc(year)} Yearly Wrap</h1>
-      <p class="page-subtitle">Pick a year and player to see their season recap.</p>
+      <p class="page-subtitle">Pick a year and player to see their season recap, rivalries, and synergy.</p>
 
       <div class="wrap-controls">
         <div class="control-group">
@@ -532,82 +644,77 @@
 
       <div class="wrap-slides">
         <article class="wrap-slide">
-          <div class="slide-step">Slide 1 of 8 &bull; The Squad in ${esc(year)}</div>
+          <div class="slide-step">Slide 1 of 10 &bull; The Squad in ${esc(year)}</div>
           <div class="slide-title">Group Activity</div>
           <div class="slide-big">${wrap.groupTotals.totalMatches} Matches</div>
           <p class="slide-text">Played across <strong>${wrap.groupTotals.totalDays}</strong> match day${wrap.groupTotals.totalDays === 1 ? "" : "s"} in ${esc(year)}.</p>
         </article>
 
         <article class="wrap-slide slide-gold">
-          <div class="slide-step">Slide 2 of 8 &bull; ${esc(playerName)}'s Numbers</div>
+          <div class="slide-step">Slide 2 of 10 &bull; ${esc(playerName)}'s Numbers</div>
           <div class="slide-title">Your ${esc(year)} Totals</div>
           <div class="slide-mini-grid">
-            <div class="mini-box">
-              <div class="mini-val">${wrap.player.runs}</div>
-              <div class="mini-lbl">Runs</div>
-            </div>
-            <div class="mini-box">
-              <div class="mini-val">${wrap.player.wickets}</div>
-              <div class="mini-lbl">Wickets</div>
-            </div>
-            <div class="mini-box">
-              <div class="mini-val">${wrap.player.catches}</div>
-              <div class="mini-lbl">Catches</div>
-            </div>
+            <div class="mini-box"><div class="mini-val">${wrap.player.runs}</div><div class="mini-lbl">Runs</div></div>
+            <div class="mini-box"><div class="mini-val">${wrap.player.wickets}</div><div class="mini-lbl">Wickets</div></div>
+            <div class="mini-box"><div class="mini-val">${wrap.player.catches}</div><div class="mini-lbl">Catches</div></div>
           </div>
         </article>
 
         <article class="wrap-slide slide-cyan">
-          <div class="slide-step">Slide 3 of 8 &bull; Put in Perspective</div>
+          <div class="slide-step">Slide 3 of 10 &bull; Put in Perspective</div>
           <div class="slide-title">One-Person Army?</div>
           <p class="slide-text">${esc(wrap.funComparison)}</p>
           <p class="slide-subtext">Based on our average innings score of 55 runs.</p>
         </article>
 
         <article class="wrap-slide">
-          <div class="slide-step">Slide 4 of 8 &bull; Peak Performance</div>
+          <div class="slide-step">Slide 4 of 10 &bull; Peak Performance</div>
           <div class="slide-title">Your Single Best Day</div>
           <div class="slide-big">${esc(bestDayText)}</div>
           <p class="slide-subtext">Ranked by combined daily impact (runs + wickets &times; 10).</p>
         </article>
 
         <article class="wrap-slide slide-gold">
-          <div class="slide-step">Slide 5 of 8 &bull; Boundary Check</div>
+          <div class="slide-step">Slide 5 of 10 &bull; Boundary Check</div>
           <div class="slide-title">Signature Shot: ${esc(wrap.boundaryInfo.label)}</div>
           <div class="slide-big">${wrap.boundaryInfo.count} ${esc(wrap.boundaryInfo.type)}</div>
           <p class="slide-subtext">Fours: ${wrap.player.fours} &bull; Sixes: ${wrap.player.sixes}</p>
         </article>
 
         <article class="wrap-slide slide-cyan">
-          <div class="slide-step">Slide 6 of 8 &bull; Season Archetype</div>
+          <div class="slide-step">Slide 6 of 10 &bull; Season Archetype</div>
           <div class="slide-title">Your Cricket Personality</div>
           <div class="slide-big">${esc(wrap.personality.title)}</div>
           <p class="slide-text">${esc(wrap.personality.reason)}</p>
         </article>
 
+        <article class="wrap-slide slide-danger">
+          <div class="slide-step">Slide 7 of 10 &bull; Rivalries</div>
+          <div class="slide-title">Nemesis &amp; Favorite Victim</div>
+          <p class="slide-text"><strong>Your Nemesis (Got You Out Most):</strong> ${esc(nemesisText)}</p>
+          <p class="slide-text" style="margin-top:0.5rem;"><strong>Your Bunny (You Dismissed Most):</strong> ${esc(victimText)}</p>
+        </article>
+
+        <article class="wrap-slide slide-cyan">
+          <div class="slide-step">Slide 8 of 10 &bull; Team Synergy</div>
+          <div class="slide-title">Your Lucky Charm Teammate</div>
+          ${synergyHtml}
+        </article>
+
         <article class="wrap-slide">
-          <div class="slide-step">Slide 7 of 8 &bull; Friends &amp; Rivals</div>
-          <div class="slide-title">Who You Shared the Pitch With</div>
+          <div class="slide-step">Slide 9 of 10 &bull; Friends &amp; Rivals</div>
+          <div class="slide-title">Who You Shared the Pitch With Most</div>
           <p class="slide-text"><strong>Most Frequent Teammate:</strong> ${esc(teammateText)}</p>
           <p class="slide-text" style="margin-top:0.4rem;"><strong>Most Frequent Opponent:</strong> ${esc(opponentText)}</p>
         </article>
 
         <article class="wrap-slide slide-gold">
-          <div class="slide-step">Slide 8 of 8 &bull; Group Highlights</div>
+          <div class="slide-step">Slide 10 of 10 &bull; Group Highlights</div>
           <div class="slide-title">${esc(year)} Combined Squad Record</div>
           <div class="slide-mini-grid">
-            <div class="mini-box">
-              <div class="mini-val">${wrap.groupTotals.totalRuns}</div>
-              <div class="mini-lbl">Runs</div>
-            </div>
-            <div class="mini-box">
-              <div class="mini-val">${wrap.groupTotals.totalWickets}</div>
-              <div class="mini-lbl">Wickets</div>
-            </div>
-            <div class="mini-box">
-              <div class="mini-val">${wrap.groupTotals.totalSixes}</div>
-              <div class="mini-lbl">Sixes</div>
-            </div>
+            <div class="mini-box"><div class="mini-val">${wrap.groupTotals.totalRuns}</div><div class="mini-lbl">Runs</div></div>
+            <div class="mini-box"><div class="mini-val">${wrap.groupTotals.totalWickets}</div><div class="mini-lbl">Wickets</div></div>
+            <div class="mini-box"><div class="mini-val">${wrap.groupTotals.totalSixes}</div><div class="mini-lbl">Sixes</div></div>
           </div>
           <p class="slide-subtext" style="margin-top:0.75rem;">
             Busiest match day: <strong>${esc(formatDateReadable(wrap.busiestDay.date))}</strong> (${wrap.busiestDay.count} ${wrap.busiestDay.count === 1 ? "match" : "matches"}).
@@ -632,7 +739,9 @@
     const hash = window.location.hash || "#leaderboard";
     const [path, param] = hash.slice(1).split("/");
 
-    if (path === "matches") {
+    if (path === "fantasy") {
+      renderFantasy();
+    } else if (path === "matches") {
       renderMatches();
     } else if (path === "match" && param) {
       renderScorecard(decodeURIComponent(param));
@@ -668,17 +777,14 @@
     `;
 
     const fileInput = document.getElementById("jsonFileInput");
-    document.getElementById("pickJsonBtn").addEventListener("click", () => {
-      fileInput.click();
-    });
+    document.getElementById("pickJsonBtn").addEventListener("click", () => fileInput.click());
     fileInput.addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
-          initWithData(parsed);
+          initWithData(JSON.parse(reader.result));
         } catch (parseErr) {
           alert("Invalid JSON file: " + parseErr.message);
         }
@@ -687,7 +793,6 @@
     });
   }
 
-  // Fetch data/matches.json on load
   fetch("data/matches.json", { cache: "no-store" })
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);

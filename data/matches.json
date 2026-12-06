@@ -724,7 +724,7 @@
     "date": "2026-11-15",
     "teamA": {
       "name": "Team Soham P",
-      "players": ["Atharva Godbole", "Soham D", "Aniket I", "Soham P", "Parikshit D", "Aniket P"]
+      "players": ["Atharva Godbole", "Soham D", "Aniket I", "Soham P", "Parikshit", "Aniket P"]
     },
     "teamB": {
       "name": "Team Shantanu",
@@ -775,7 +775,7 @@
             "dismissal": null
           },
           {
-            "player": "Parikshit D",
+            "player": "Parikshit",
             "runs": 4,
             "balls": 2,
             "fours": 1,
@@ -975,7 +975,7 @@
     },
     "teamB": {
       "name": "Team Soham P",
-      "players": ["Soham P", "Soham D", "Aniket P", "Parikshit D", "Aniket I"]
+      "players": ["Soham P", "Soham D", "Aniket P", "Parikshit", "Aniket I"]
     },
     "result": "Team Shantanu won by 27 runs",
     "innings": [
@@ -1001,7 +1001,7 @@
             "fours": 0,
             "sixes": 0,
             "out": true,
-            "dismissal": { "type": "caught", "bowler": "Parikshit D" }
+            "dismissal": { "type": "caught", "bowler": "Parikshit" }
           },
           {
             "player": "Anuj",
@@ -1033,7 +1033,7 @@
         ],
         "bowling": [
           { "player": "Soham D", "overs": 1, "runs": 16, "wickets": 0 },
-          { "player": "Parikshit D", "overs": 1, "runs": 30, "wickets": 1 },
+          { "player": "Parikshit", "overs": 1, "runs": 30, "wickets": 1 },
           { "player": "Aniket I", "overs": 1, "runs": 21, "wickets": 0 },
           { "player": "Soham P", "overs": 1, "runs": 14, "wickets": 2 }
         ]
@@ -1072,7 +1072,7 @@
             "dismissal": null
           },
           {
-            "player": "Parikshit D",
+            "player": "Parikshit",
             "runs": 16,
             "balls": 8,
             "fours": 0,
@@ -1095,7 +1095,7 @@
     "date": "2026-11-15",
     "teamA": {
       "name": "Team Soham P",
-      "players": ["Soham P", "Atharva Godbole", "Aniket P", "Aniket I", "Parikshit D", "Soham D"]
+      "players": ["Soham P", "Atharva Godbole", "Aniket P", "Aniket I", "Parikshit", "Soham D"]
     },
     "teamB": {
       "name": "Team Shantanu",
@@ -1146,7 +1146,7 @@
             "dismissal": { "type": "caught", "bowler": "Shubhankar" }
           },
           {
-            "player": "Parikshit D",
+            "player": "Parikshit",
             "runs": 1,
             "balls": 3,
             "fours": 0,

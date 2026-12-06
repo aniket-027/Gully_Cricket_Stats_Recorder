@@ -87,7 +87,8 @@ const CricketStats = (() => {
     const balls = bat.balls || 0;
     const fours = bat.fours || 0;
     const sixes = bat.sixes || 0;
-
+    
+    let pts = runs + fours * 1 + sixes * 2;
     if (runs >= 50) pts += 20;
       else if (runs >= 40) pts += 15;
       else if (runs >= 30) pts += 10;
@@ -119,7 +120,7 @@ const CricketStats = (() => {
 
     if (balls > 0) {
       const econ = runs / (balls / 6);
-      if (econ < 6) pts += 6;
+      if (econ < 6) pts += 20;
       else if (econ < 10) pts += 15;
       else if (econ < 12) pts += 10;
       else if (econ < 18) pts += 5;

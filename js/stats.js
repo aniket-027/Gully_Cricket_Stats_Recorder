@@ -1,11 +1,7 @@
 /**
  * Pure computation engine for Gully Cricket Stats.
- * Computes all career stats, match fantasy points, POTM, group totals, and Yearly Wrap live from matches.json.
  */
 const CricketStats = (() => {
-  /**
-   * Convert cricket overs notation (e.g. 0.4 = 4 balls, 1 = 6 balls, 1.2 = 8 balls) to total balls.
-   */
   function oversToBalls(overs) {
     if (overs === null || overs === undefined || isNaN(overs)) return 0;
     const str = String(overs);
@@ -15,18 +11,12 @@ const CricketStats = (() => {
     return whole * 6 + rem;
   }
 
-  /**
-   * Convert total balls back into cricket overs string (e.g. 10 -> "1.4", 6 -> "1").
-   */
   function ballsToOvers(balls) {
     const whole = Math.floor(balls / 6);
     const rem = balls % 6;
     return rem === 0 ? `${whole}` : `${whole}.${rem}`;
   }
 
-  /**
-   * Collect all unique players who appeared in a single match.
-   */
   function getMatchPlayers(match) {
     const set = new Set();
     if (match.teamA && Array.isArray(match.teamA.players)) {
@@ -49,29 +39,84 @@ const CricketStats = (() => {
   }
 
   /**
-   * Batting fantasy points for one batting entry.
+   * Determine winning team name for a match from result text or innings scores.
+   * Returns null for ties / no-result.
    */
+  function getMatchWinner(match) {
+    const res = String(match.result || "").toLowerCase();
+    if (res.includes("tie") || res.includes("tied") || res.includes("draw") || res.includes("no result")) {
+      return null;
+    }
+    const nameA = match.teamA && match.teamA.name ? match.teamA.name : "";
+    const nameB = match.teamB && match.teamB.name ? match.teamB.name : "";
+    if (nameA && res.includes(nameA.toLowerCase()) && res.includes("won")) return nameA;
+    if (nameB && res.includes(nameB.toLowerCase()) && res.includes("won")) return nameB;
+
+    // Fallback to innings score comparison
+    if (match.innings && match.innings.length >= 2) {
+      const r1 = match.innings[0].runs || 0;
+      const r2 = match.innings[1].runs || 0;
+      if (r1 > r2) return match.innings[0].team;
+      if (r2 > r1) return match.innings[1].team;
+    }
+    return null;
+  }
+
+  /**
+   * Compute head-to-head series score(s) for a single match day (e.g., Team A 3 - 2 Team B).
+   */
+  function computeDaySeries(dayMatches) {
+    const matchups = {};
+    dayMatches.forEach((m) => {
+      const a = (m.teamA && m.teamA.name) || "Team A";
+      const b = (m.teamB && m.teamB.name) || "Team B";
+      const pair = [a, b].sort((x, y) => x.localeCompare(y));
+      const key = `${pair[0]}|||${pair[1]}`;
+
+      if (!matchups[key]) {
+        matchups[key] = {
+          team1: pair[0],
+          team2: pair[1],
+          wins1: 0,
+          wins2: 0,
+          ties: 0
+        };
+      }
+      const winner = getMatchWinner(m);
+      if (winner === pair[0]) matchups[key].wins1 += 1;
+      else if (winner === pair[1]) matchups[key].wins2 += 1;
+      else matchups[key].ties += 1;
+    });
+
+    return Object.values(matchups).map((s) => {
+      // Put the leading team first
+      if (s.wins2 > s.wins1) {
+        return {
+          team1: s.team2,
+          team2: s.team1,
+          wins1: s.wins2,
+          wins2: s.wins1,
+          ties: s.ties
+        };
+      }
+      return s;
+    });
+  }
+
   function calcBattingFantasy(bat) {
     const runs = bat.runs || 0;
     const balls = bat.balls || 0;
     const fours = bat.fours || 0;
     const sixes = bat.sixes || 0;
 
-    let pts = runs;            // +1 per run
-    pts += fours * 1;          // +1 bonus per four
-    pts += sixes * 2;          // +2 bonus per six
+    let pts = runs + fours * 1 + sixes * 2;
 
-    // Milestone bonus (highest tier only)
     if (runs >= 40) pts += 15;
     else if (runs >= 25) pts += 8;
     else if (runs >= 15) pts += 4;
 
-    // Duck penalty: out, 0 runs, faced at least 1 ball
-    if (bat.out && runs === 0 && balls >= 1) {
-      pts -= 3;
-    }
+    if (bat.out && runs === 0 && balls >= 1) pts -= 3;
 
-    // Strike rate bonus/penalty (only if balls >= 5)
     if (balls >= 5) {
       const sr = (runs / balls) * 100;
       if (sr >= 200) pts += 6;
@@ -83,27 +128,19 @@ const CricketStats = (() => {
     return pts;
   }
 
-  /**
-   * Bowling fantasy points for one bowling entry.
-   */
   function calcBowlingFantasy(bowl) {
     const wickets = bowl.wickets || 0;
     const runs = bowl.runs || 0;
     const balls = oversToBalls(bowl.overs);
 
-    let pts = wickets * 25;    // +25 per wicket
+    let pts = wickets * 25;
 
-    // Multi-wicket-over bonus (highest tier only)
     if (wickets >= 4) pts += 35;
     else if (wickets === 3) pts += 20;
     else if (wickets === 2) pts += 10;
 
-    // Miserly over bonus: +8 if full over (>= 6 balls) and runs <= 4
-    if (balls >= 6 && runs <= 4) {
-      pts += 8;
-    }
+    if (balls >= 6 && runs <= 4) pts += 8;
 
-    // Economy bonus/penalty (if at least 1 ball bowled)
     if (balls > 0) {
       const econ = runs / (balls / 6);
       if (econ < 6) pts += 6;
@@ -117,9 +154,6 @@ const CricketStats = (() => {
     return pts;
   }
 
-  /**
-   * Compute full fantasy breakdown & Player(s) of the Match for a single match.
-   */
   function computeMatchFantasy(match) {
     const players = getMatchPlayers(match);
     const map = {};
@@ -127,7 +161,7 @@ const CricketStats = (() => {
     players.forEach((name) => {
       map[name] = {
         player: name,
-        participation: 4, // +4 flat points for appearing in the match
+        participation: 4,
         batting: 0,
         bowling: 0,
         fielding: 0,
@@ -140,10 +174,8 @@ const CricketStats = (() => {
         if (!map[bat.player]) {
           map[bat.player] = { player: bat.player, participation: 4, batting: 0, bowling: 0, fielding: 0, total: 4 };
         }
-        const bPts = calcBattingFantasy(bat);
-        map[bat.player].batting += bPts;
+        map[bat.player].batting += calcBattingFantasy(bat);
 
-        // Fielding points from dismissals
         if (bat.out && bat.dismissal && bat.dismissal.fielder) {
           const fielder = bat.dismissal.fielder;
           const type = bat.dismissal.type;
@@ -160,8 +192,7 @@ const CricketStats = (() => {
         if (!map[bowl.player]) {
           map[bowl.player] = { player: bowl.player, participation: 4, batting: 0, bowling: 0, fielding: 0, total: 4 };
         }
-        const bwPts = calcBowlingFantasy(bowl);
-        map[bowl.player].bowling += bwPts;
+        map[bowl.player].bowling += calcBowlingFantasy(bowl);
       });
     });
 
@@ -178,18 +209,12 @@ const CricketStats = (() => {
     return { byPlayer: map, potm, potmPoints: maxPts === -Infinity ? 0 : maxPts };
   }
 
-  /**
-   * Compare two bowling spells (wickets desc, runs asc). Returns true if a is better than b.
-   */
   function isBetterBowling(a, b) {
     if (!b) return true;
     if (a.wickets !== b.wickets) return a.wickets > b.wickets;
     return a.runs < b.runs;
   }
 
-  /**
-   * Compute aggregated career/subset stats for all players and group totals across a list of matches.
-   */
   function computeAllStats(matches) {
     const players = {};
     const dates = new Set();
@@ -199,7 +224,6 @@ const CricketStats = (() => {
         players[name] = {
           name,
           matches: 0,
-          // Batting
           battingInnings: 0,
           notOuts: 0,
           dismissals: 0,
@@ -214,18 +238,16 @@ const CricketStats = (() => {
           scores30: 0,
           scores40: 0,
           scores50: 0,
-          // Bowling
           bowlingInnings: 0,
           ballsBowled: 0,
           runsConceded: 0,
           wickets: 0,
-          bestBowling: null, // { wickets, runs }
-          // Fielding
+          bestBowling: null,
           catches: 0,
           runOuts: 0,
           stumpings: 0,
-          // Fantasy
           fantasyPoints: 0,
+          bestMatchFP: -Infinity,
           potmCount: 0
         };
       }
@@ -242,7 +264,9 @@ const CricketStats = (() => {
 
       const fantasy = computeMatchFantasy(match);
       Object.values(fantasy.byPlayer).forEach((fp) => {
-        ensurePlayer(fp.player).fantasyPoints += fp.total;
+        const p = ensurePlayer(fp.player);
+        p.fantasyPoints += fp.total;
+        if (fp.total > p.bestMatchFP) p.bestMatchFP = fp.total;
       });
       fantasy.potm.forEach((winner) => {
         ensurePlayer(winner).potmCount += 1;
@@ -261,11 +285,8 @@ const CricketStats = (() => {
           p.fours += bat.fours || 0;
           p.sixes += bat.sixes || 0;
 
-          if (bat.out) {
-            p.dismissals += 1;
-          } else {
-            p.notOuts += 1;
-          }
+          if (bat.out) p.dismissals += 1;
+          else p.notOuts += 1;
 
           if (
             runs > p.highestScore ||
@@ -275,13 +296,11 @@ const CricketStats = (() => {
             p.highestScoreNotOut = !bat.out;
           }
 
-          // Cumulative milestone counts
           if (runs >= 20) p.scores20 += 1;
           if (runs >= 30) p.scores30 += 1;
           if (runs >= 40) p.scores40 += 1;
           if (runs >= 50) p.scores50 += 1;
 
-          // Fielding credits
           if (bat.out && bat.dismissal && bat.dismissal.fielder) {
             const f = ensurePlayer(bat.dismissal.fielder);
             if (bat.dismissal.type === "caught") f.catches += 1;
@@ -309,42 +328,46 @@ const CricketStats = (() => {
       });
     });
 
-    // Finalize derived metrics for each player
     const playerList = Object.values(players).map((p) => {
-      const battingAvg =
-        p.dismissals > 0 ? (p.runs / p.dismissals).toFixed(2) : "-";
-      const strikeRate =
-        p.ballsFaced > 0 ? ((p.runs / p.ballsFaced) * 100).toFixed(1) : "-";
+      const battingAvgNum = p.dismissals > 0 ? p.runs / p.dismissals : -1;
+      const battingAvg = p.dismissals > 0 ? battingAvgNum.toFixed(2) : "-";
+      const strikeRateNum = p.ballsFaced > 0 ? (p.runs / p.ballsFaced) * 100 : -1;
+      const strikeRate = p.ballsFaced > 0 ? strikeRateNum.toFixed(1) : "-";
       const highestScoreDisplay = p.hasBatted
         ? `${p.highestScore}${p.highestScoreNotOut ? "*" : ""}`
         : "-";
 
       const oversDisplay = p.ballsBowled > 0 ? ballsToOvers(p.ballsBowled) : "0";
-      const economy =
-        p.ballsBowled > 0
-          ? (p.runsConceded / (p.ballsBowled / 6)).toFixed(2)
-          : "-";
-      const bowlingAvg =
-        p.wickets > 0 ? (p.runsConceded / p.wickets).toFixed(2) : "-";
-      const bowlingSR =
-        p.wickets > 0 ? (p.ballsBowled / p.wickets).toFixed(1) : "-";
+      const economyNum = p.ballsBowled > 0 ? p.runsConceded / (p.ballsBowled / 6) : Infinity;
+      const economy = p.ballsBowled > 0 ? economyNum.toFixed(2) : "-";
+      const bowlingAvg = p.wickets > 0 ? (p.runsConceded / p.wickets).toFixed(2) : "-";
+      const bowlingSR = p.wickets > 0 ? (p.ballsBowled / p.wickets).toFixed(1) : "-";
       const bestBowlingDisplay = p.bestBowling
         ? `${p.bestBowling.wickets}/${p.bestBowling.runs}`
         : "-";
+      const bestBowlingScore = p.bestBowling
+        ? p.bestBowling.wickets * 1000 - p.bestBowling.runs
+        : -1;
+
+      const avgFPNum = p.matches > 0 ? p.fantasyPoints / p.matches : 0;
 
       return {
         ...p,
         battingAvg,
+        battingAvgNum,
         strikeRate,
-        strikeRateNum: p.ballsFaced > 0 ? (p.runs / p.ballsFaced) * 100 : 0,
+        strikeRateNum,
         highestScoreDisplay,
         oversDisplay,
         economy,
-        economyNum:
-          p.ballsBowled > 0 ? p.runsConceded / (p.ballsBowled / 6) : Infinity,
+        economyNum,
         bowlingAvg,
         bowlingSR,
-        bestBowlingDisplay
+        bestBowlingDisplay,
+        bestBowlingScore,
+        avgFPNum,
+        avgFP: avgFPNum.toFixed(1),
+        bestMatchFP: p.bestMatchFP === -Infinity ? 0 : p.bestMatchFP
       };
     });
 
@@ -353,7 +376,6 @@ const CricketStats = (() => {
       playersByName[p.name] = p;
     });
 
-    // Group totals summed across every player
     const groupTotals = {
       totalRuns: playerList.reduce((sum, p) => sum + p.runs, 0),
       totalWickets: playerList.reduce((sum, p) => sum + p.wickets, 0),
@@ -363,25 +385,24 @@ const CricketStats = (() => {
       totalDays: dates.size
     };
 
-    const battingLeaderboard = [...playerList]
-      .filter((p) => p.battingInnings > 0)
-      .sort((a, b) => b.runs - a.runs || b.strikeRateNum - a.strikeRateNum);
-
-    const bowlingLeaderboard = [...playerList]
-      .filter((p) => p.bowlingInnings > 0)
-      .sort((a, b) => b.wickets - a.wickets || a.economyNum - b.economyNum);
+    const battingLeaderboard = playerList.filter((p) => p.battingInnings > 0);
+    const bowlingLeaderboard = playerList.filter((p) => p.bowlingInnings > 0);
+    const fantasyLeaderboard = [...playerList].sort(
+      (a, b) => b.fantasyPoints - a.fantasyPoints || b.avgFPNum - a.avgFPNum
+    );
 
     return {
       players: playersByName,
       playerList,
       groupTotals,
       battingLeaderboard,
-      bowlingLeaderboard
+      bowlingLeaderboard,
+      fantasyLeaderboard
     };
   }
 
   /**
-   * Compute Yearly Wrap data for a specific year and player.
+   * Compute Yearly Wrap data including Rivalries & Team Synergy.
    */
   function computeYearlyWrap(allMatches, year, playerName) {
     const yearMatches = allMatches.filter(
@@ -391,14 +412,13 @@ const CricketStats = (() => {
     const player = stats.players[playerName];
     if (!player) return null;
 
-    // 3. Fun runs comparison (average team score = 55)
     const matchesWonAlone = (player.runs / 55).toFixed(1);
     const funComparison =
       player.runs > 0
         ? `Your ${player.runs} runs this year is enough to win ${matchesWonAlone} matches on your own.`
         : `Zero runs on the board this year — saving all your batting luck for next season.`;
 
-    // 4. Single best day: date with highest (runs + wickets * 10)
+    // Single best day
     const byDate = {};
     yearMatches.forEach((m) => {
       if (!byDate[m.date]) byDate[m.date] = { runs: 0, wickets: 0 };
@@ -422,7 +442,7 @@ const CricketStats = (() => {
       }
     });
 
-    // 5. Most sixes or fours that year
+    // Boundaries
     let boundaryInfo;
     if (player.sixes === 0 && player.fours === 0) {
       boundaryInfo = { type: "Boundaries", count: 0, label: "ANCHOR" };
@@ -434,7 +454,7 @@ const CricketStats = (() => {
       boundaryInfo = { type: "Fours & Sixes (Tied)", count: player.sixes, label: "BALANCED" };
     }
 
-    // 6. Cricket Personality (rule-based, guaranteed non-blank)
+    // Personality
     const runsArr = stats.playerList.map((p) => p.runs).sort((a, b) => a - b);
     const wktsArr = stats.playerList.map((p) => p.wickets).sort((a, b) => a - b);
     const medianRuns = runsArr[Math.floor(runsArr.length / 2)] || 0;
@@ -443,7 +463,6 @@ const CricketStats = (() => {
     const maxMatches = Math.max(...stats.playerList.map((p) => p.matches), 0);
 
     let personality = { title: "The Gully Regular", reason: "Always shows up ready for a 4-over battle." };
-
     if (player.runs > medianRuns && player.wickets > medianWkts && player.runs > 0 && player.wickets > 0) {
       personality = {
         title: "The All-Rounder",
@@ -481,25 +500,56 @@ const CricketStats = (() => {
       };
     }
 
-    // 7. Top Teammate & Top Opponent
+    // Teammates, Opponents, Synergy & Rivalries
     const teammates = {};
     const opponents = {};
+    const synergyMap = {}; // teammate -> { matches, wins, totalFP }
+    const dismissedBy = {}; // bowler -> count
+    const dismissedVictims = {}; // batter -> count
 
     yearMatches.forEach((m) => {
       const teamA = (m.teamA && m.teamA.players) || [];
       const teamB = (m.teamB && m.teamB.players) || [];
       const inA = teamA.includes(playerName);
       const inB = teamB.includes(playerName);
-      if (!inA && !inB) return;
 
-      const myTeam = inA ? teamA : teamB;
-      const oppTeam = inA ? teamB : teamA;
+      if (inA || inB) {
+        const myTeamName = inA ? m.teamA.name : m.teamB.name;
+        const myTeam = inA ? teamA : teamB;
+        const oppTeam = inA ? teamB : teamA;
+        const winner = getMatchWinner(m);
+        const won = winner === myTeamName;
+        const fp = computeMatchFantasy(m).byPlayer[playerName];
+        const myFP = fp ? fp.total : 0;
 
-      myTeam.forEach((p) => {
-        if (p !== playerName) teammates[p] = (teammates[p] || 0) + 1;
-      });
-      oppTeam.forEach((p) => {
-        if (p !== playerName) opponents[p] = (opponents[p] || 0) + 1;
+        myTeam.forEach((p) => {
+          if (p !== playerName) {
+            teammates[p] = (teammates[p] || 0) + 1;
+            if (!synergyMap[p]) synergyMap[p] = { name: p, matches: 0, wins: 0, totalFP: 0 };
+            synergyMap[p].matches += 1;
+            if (won) synergyMap[p].wins += 1;
+            synergyMap[p].totalFP += myFP;
+          }
+        });
+        oppTeam.forEach((p) => {
+          if (p !== playerName) opponents[p] = (opponents[p] || 0) + 1;
+        });
+      }
+
+      // Dismissal rivalries
+      (m.innings || []).forEach((inn) => {
+        (inn.batting || []).forEach((b) => {
+          if (b.out && b.dismissal && b.dismissal.bowler) {
+            if (b.player === playerName) {
+              const bowler = b.dismissal.bowler;
+              dismissedBy[bowler] = (dismissedBy[bowler] || 0) + 1;
+            }
+            if (b.dismissal.bowler === playerName) {
+              const batter = b.player;
+              dismissedVictims[batter] = (dismissedVictims[batter] || 0) + 1;
+            }
+          }
+        });
       });
     });
 
@@ -519,17 +569,31 @@ const CricketStats = (() => {
 
     const topTeammate = getTopPair(teammates);
     const topOpponent = getTopPair(opponents);
+    const nemesis = getTopPair(dismissedBy);
+    const favoriteVictim = getTopPair(dismissedVictims);
 
-    // 8. Busiest calendar day in that year
+    // Best Synergy Partner (highest win %, tie-broken by wins then avg FP)
+    const synergyList = Object.values(synergyMap).map((s) => ({
+      ...s,
+      winPct: Math.round((s.wins / s.matches) * 100),
+      avgFP: (s.totalFP / s.matches).toFixed(1)
+    }));
+    synergyList.sort(
+      (a, b) =>
+        b.winPct - a.winPct ||
+        b.wins - a.wins ||
+        parseFloat(b.avgFP) - parseFloat(a.avgFP)
+    );
+    const bestSynergy = synergyList[0] || null;
+
+    // Busiest day
     const matchesPerDay = {};
     yearMatches.forEach((m) => {
       matchesPerDay[m.date] = (matchesPerDay[m.date] || 0) + 1;
     });
     let busiestDay = { date: "-", count: 0 };
     Object.entries(matchesPerDay).forEach(([date, count]) => {
-      if (count > busiestDay.count) {
-        busiestDay = { date, count };
-      }
+      if (count > busiestDay.count) busiestDay = { date, count };
     });
 
     return {
@@ -542,6 +606,9 @@ const CricketStats = (() => {
       personality,
       topTeammate,
       topOpponent,
+      nemesis,
+      favoriteVictim,
+      bestSynergy,
       busiestDay
     };
   }
@@ -549,6 +616,8 @@ const CricketStats = (() => {
   return {
     oversToBalls,
     ballsToOvers,
+    getMatchWinner,
+    computeDaySeries,
     calcBattingFantasy,
     calcBowlingFantasy,
     computeMatchFantasy,

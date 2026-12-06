@@ -3,316 +3,131 @@
     "id": "2026-12-06-m1",
     "date": "2026-12-06",
     "teamA": {
-      "name": "Rahul's XI",
-      "players": ["Rahul", "Aman", "Vikram", "Suresh"]
+      "name": "Team Shantanu T",
+      "players": ["Shantanu T", "Soham P", "Anuj", "Tanish", "Parth"]
     },
     "teamB": {
-      "name": "Aditya's XI",
-      "players": ["Aditya", "Nikhil", "Rohan", "Sahil"]
+      "name": "Team Soham D",
+      "players": ["Soham D", "Omkar D", "Aniket I", "Aniket P", "Siddharth"]
     },
-    "result": "Rahul's XI won by 12 runs",
+    "result": "Team Shantanu T won by 50 runs",
     "innings": [
       {
-        "team": "Rahul's XI",
-        "runs": 62,
-        "wickets": 2,
-        "overs": 4,
-        "batting": [
-          {
-            "player": "Rahul",
-            "runs": 30,
-            "balls": 18,
-            "fours": 3,
-            "sixes": 1,
-            "out": true,
-            "dismissal": { "type": "caught", "bowler": "Nikhil", "fielder": "Sahil" }
-          },
-          {
-            "player": "Aman",
-            "runs": 20,
-            "balls": 15,
-            "fours": 2,
-            "sixes": 0,
-            "out": false,
-            "dismissal": null
-          },
-          {
-            "player": "Vikram",
-            "runs": 8,
-            "balls": 4,
-            "fours": 0,
-            "sixes": 1,
-            "out": true,
-            "dismissal": { "type": "bowled", "bowler": "Nikhil" }
-          },
-          {
-            "player": "Suresh",
-            "runs": 4,
-            "balls": 3,
-            "fours": 1,
-            "sixes": 0,
-            "out": false,
-            "dismissal": null
-          }
-        ],
-        "bowling": [
-          { "player": "Nikhil", "overs": 1, "runs": 15, "wickets": 2 },
-          { "player": "Aditya", "overs": 1, "runs": 14, "wickets": 0 },
-          { "player": "Rohan", "overs": 1, "runs": 18, "wickets": 0 },
-          { "player": "Sahil", "overs": 1, "runs": 15, "wickets": 0 }
-        ]
-      },
-      {
-        "team": "Aditya's XI",
-        "runs": 50,
-        "wickets": 3,
-        "overs": 4,
-        "batting": [
-          {
-            "player": "Aditya",
-            "runs": 26,
-            "balls": 13,
-            "fours": 2,
-            "sixes": 2,
-            "out": true,
-            "dismissal": { "type": "caught", "bowler": "Vikram", "fielder": "Aman" }
-          },
-          {
-            "player": "Nikhil",
-            "runs": 14,
-            "balls": 10,
-            "fours": 2,
-            "sixes": 0,
-            "out": false,
-            "dismissal": null
-          },
-          {
-            "player": "Rohan",
-            "runs": 0,
-            "balls": 2,
-            "fours": 0,
-            "sixes": 0,
-            "out": true,
-            "dismissal": { "type": "bowled", "bowler": "Suresh" }
-          },
-          {
-            "player": "Sahil",
-            "runs": 10,
-            "balls": 8,
-            "fours": 1,
-            "sixes": 0,
-            "out": true,
-            "dismissal": { "type": "runout", "fielder": "Rahul" }
-          }
-        ],
-        "bowling": [
-          { "player": "Vikram", "overs": 1, "runs": 11, "wickets": 1 },
-          { "player": "Suresh", "overs": 1, "runs": 4, "wickets": 1 },
-          { "player": "Aman", "overs": 1, "runs": 16, "wickets": 0 },
-          { "player": "Rahul", "overs": 1, "runs": 19, "wickets": 0 }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-12-06-m2",
-    "date": "2026-12-06",
-    "teamA": {
-      "name": "Vikram's XI",
-      "players": ["Vikram", "Nikhil", "Rohan", "Suresh"]
-    },
-    "teamB": {
-      "name": "Aman's XI",
-      "players": ["Aman", "Rahul", "Aditya", "Sahil"]
-    },
-    "result": "Aman's XI won by 3 wickets",
-    "innings": [
-      {
-        "team": "Vikram's XI",
-        "runs": 54,
-        "wickets": 2,
-        "overs": 4,
-        "batting": [
-          {
-            "player": "Vikram",
-            "runs": 28,
-            "balls": 14,
-            "fours": 2,
-            "sixes": 2,
-            "out": false,
-            "dismissal": null
-          },
-          {
-            "player": "Nikhil",
-            "runs": 16,
-            "balls": 10,
-            "fours": 2,
-            "sixes": 0,
-            "out": true,
-            "dismissal": { "type": "stumped", "bowler": "Sahil", "fielder": "Aman" }
-          },
-          {
-            "player": "Rohan",
-            "runs": 10,
-            "balls": 6,
-            "fours": 1,
-            "sixes": 0,
-            "out": true,
-            "dismissal": { "type": "caught", "bowler": "Aditya", "fielder": "Rahul" }
-          }
-        ],
-        "bowling": [
-          { "player": "Sahil", "overs": 1, "runs": 10, "wickets": 1 },
-          { "player": "Aditya", "overs": 1, "runs": 12, "wickets": 1 },
-          { "player": "Aman", "overs": 1, "runs": 16, "wickets": 0 },
-          { "player": "Rahul", "overs": 1, "runs": 16, "wickets": 0 }
-        ]
-      },
-      {
-        "team": "Aman's XI",
-        "runs": 55,
+        "team": "Team Shantanu T",
+        "runs": 64,
         "wickets": 1,
-        "overs": 3.4,
-        "batting": [
-          {
-            "player": "Aman",
-            "runs": 41,
-            "balls": 16,
-            "fours": 4,
-            "sixes": 3,
-            "out": false,
-            "dismissal": null
-          },
-          {
-            "player": "Rahul",
-            "runs": 6,
-            "balls": 5,
-            "fours": 1,
-            "sixes": 0,
-            "out": true,
-            "dismissal": { "type": "lbw", "bowler": "Suresh" }
-          },
-          {
-            "player": "Aditya",
-            "runs": 8,
-            "balls": 5,
-            "fours": 1,
-            "sixes": 0,
-            "out": false,
-            "dismissal": null
-          }
-        ],
-        "bowling": [
-          { "player": "Suresh", "overs": 1, "runs": 12, "wickets": 1 },
-          { "player": "Nikhil", "overs": 1, "runs": 14, "wickets": 0 },
-          { "player": "Vikram", "overs": 1, "runs": 18, "wickets": 0 },
-          { "player": "Rohan", "overs": 0.4, "runs": 11, "wickets": 0 }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "2026-11-29-m1",
-    "date": "2026-11-29",
-    "teamA": {
-      "name": "Sahil's XI",
-      "players": ["Sahil", "Rahul", "Rohan", "Suresh"]
-    },
-    "teamB": {
-      "name": "Nikhil's XI",
-      "players": ["Nikhil", "Aman", "Vikram", "Aditya"]
-    },
-    "result": "Nikhil's XI won by 2 wickets",
-    "innings": [
-      {
-        "team": "Sahil's XI",
-        "runs": 48,
-        "wickets": 3,
         "overs": 4,
         "batting": [
           {
-            "player": "Sahil",
-            "runs": 22,
-            "balls": 12,
-            "fours": 3,
-            "sixes": 0,
-            "out": true,
-            "dismissal": { "type": "caught", "bowler": "Nikhil", "fielder": "Vikram" }
-          },
-          {
-            "player": "Rahul",
-            "runs": 15,
-            "balls": 10,
-            "fours": 1,
-            "sixes": 1,
+            "player": "Soham P",
+            "runs": 47,
+            "balls": 16,
+            "fours": 2,
+            "sixes": 4,
             "out": false,
             "dismissal": null
           },
           {
-            "player": "Rohan",
-            "runs": 11,
-            "balls": 7,
-            "fours": 2,
-            "sixes": 0,
-            "out": true,
-            "dismissal": { "type": "bowled", "bowler": "Nikhil" }
-          },
-          {
-            "player": "Suresh",
+            "player": "Anuj",
             "runs": 0,
             "balls": 1,
             "fours": 0,
             "sixes": 0,
             "out": true,
-            "dismissal": { "type": "hitwicket", "bowler": "Nikhil" }
-          }
-        ],
-        "bowling": [
-          { "player": "Nikhil", "overs": 1, "runs": 7, "wickets": 3 },
-          { "player": "Vikram", "overs": 1, "runs": 12, "wickets": 0 },
-          { "player": "Aman", "overs": 1, "runs": 14, "wickets": 0 },
-          { "player": "Aditya", "overs": 1, "runs": 15, "wickets": 0 }
-        ]
-      },
-      {
-        "team": "Nikhil's XI",
-        "runs": 51,
-        "wickets": 2,
-        "overs": 3.5,
-        "batting": [
-          {
-            "player": "Nikhil",
-            "runs": 19,
-            "balls": 10,
-            "fours": 2,
-            "sixes": 1,
-            "out": true,
-            "dismissal": { "type": "caught", "bowler": "Suresh", "fielder": "Sahil" }
+            "dismissal": {
+              "type": "caught",
+              "bowler": "Soham D",
+              "fielder": "Omkar D"
+            }
           },
           {
-            "player": "Aman",
-            "runs": 17,
-            "balls": 9,
-            "fours": 1,
+            "player": "Tanish",
+            "runs": 12,
+            "balls": 7,
+            "fours": 0,
             "sixes": 1,
             "out": false,
             "dismissal": null
-          },
-          {
-            "player": "Vikram",
-            "runs": 15,
-            "balls": 8,
-            "fours": 2,
-            "sixes": 0,
-            "out": true,
-            "dismissal": { "type": "bowled", "bowler": "Rahul" }
           }
         ],
         "bowling": [
-          { "player": "Suresh", "overs": 1, "runs": 10, "wickets": 1 },
-          { "player": "Rahul", "overs": 1, "runs": 13, "wickets": 1 },
-          { "player": "Sahil", "overs": 1, "runs": 15, "wickets": 0 },
-          { "player": "Rohan", "overs": 0.5, "runs": 13, "wickets": 0 }
+          { "player": "Aniket P", "overs": 1, "runs": 29, "wickets": 0 },
+          { "player": "Soham D", "overs": 1, "runs": 14, "wickets": 1 },
+          { "player": "Omkar D", "overs": 1, "runs": 11, "wickets": 0 },
+          { "player": "Aniket I", "overs": 1, "runs": 10, "wickets": 0 }
+        ]
+      },
+      {
+        "team": "Team Soham D",
+        "runs": 14,
+        "wickets": 4,
+        "overs": 2,
+        "batting": [
+          {
+            "player": "Omkar D",
+            "runs": 4,
+            "balls": 3,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": {
+              "type": "caught",
+              "bowler": "Shantanu T",
+              "fielder": "Anuj"
+            }
+          },
+          {
+            "player": "Aniket I",
+            "runs": 2,
+            "balls": 2,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": {
+              "type": "caught",
+              "bowler": "Shantanu T",
+              "fielder": "Anuj"
+            }
+          },
+          {
+            "player": "Aniket P",
+            "runs": 1,
+            "balls": 3,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": {
+              "type": "caught",
+              "bowler": "Parth",
+              "fielder": "Shantanu T"
+            }
+          },
+          {
+            "player": "Soham D",
+            "runs": 5,
+            "balls": 5,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": {
+              "type": "caught",
+              "bowler": "Parth",
+              "fielder": "Shantanu T"
+            }
+          },
+          {
+            "player": "Siddharth",
+            "runs": 0,
+            "balls": 0,
+            "fours": 0,
+            "sixes": 0,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Shantanu T", "overs": 1, "runs": 7, "wickets": 2 },
+          { "player": "Parth", "overs": 1, "runs": 7, "wickets": 2 }
         ]
       }
     ]

@@ -370,9 +370,6 @@ const CricketStats = (() => {
     };
   }
 
-  /**
-   * Compute Whole-Group Yearly Wrap for a specific year.
-   */
   function computeGroupYearlyWrap(allMatches, year) {
     const yearMatches = allMatches.filter(
       (m) => m.date && m.date.startsWith(String(year))
@@ -402,20 +399,18 @@ const CricketStats = (() => {
     const ironMan = topBy(stats.playerList, (p) => p.matches);
     const topPotm = topBy(stats.playerList, (p) => p.potmCount);
 
-    // Best individual knock, best spell, highest/lowest team total, biggest rivalry, dream duo
     let bestKnock = null;
     let bestSpell = null;
     let highestTeam = null;
     let lowestTeam = null;
-    const rivalryCounts = {}; // "bowler|||batter" -> count
-    const duoCounts = {};     // "p1|||p2" -> { p1, p2, matches, wins }
+    const rivalryCounts = {};
+    const duoCounts = {};
     const matchesPerDay = {};
 
     yearMatches.forEach((m) => {
       matchesPerDay[m.date] = (matchesPerDay[m.date] || 0) + 1;
       const winner = getMatchWinner(m);
 
-      // Dream Duo pairs
       [
         { name: m.teamA && m.teamA.name, players: (m.teamA && m.teamA.players) || [] },
         { name: m.teamB && m.teamB.name, players: (m.teamB && m.teamB.players) || [] }
@@ -482,7 +477,6 @@ const CricketStats = (() => {
       });
     });
 
-    // Biggest rivalry
     let biggestRivalry = null;
     Object.entries(rivalryCounts).forEach(([key, count]) => {
       if (!biggestRivalry || count > biggestRivalry.count) {
@@ -491,7 +485,6 @@ const CricketStats = (() => {
       }
     });
 
-    // Dream duo (highest wins, tie-broken by win %)
     const duos = Object.values(duoCounts).map((d) => ({
       ...d,
       winPct: Math.round((d.wins / d.matches) * 100)
@@ -499,7 +492,6 @@ const CricketStats = (() => {
     duos.sort((a, b) => b.wins - a.wins || b.winPct - a.winPct || b.matches - a.matches);
     const dreamDuo = duos[0] || null;
 
-    // Busiest day
     let busiestDay = { date: "-", count: 0 };
     Object.entries(matchesPerDay).forEach(([date, count]) => {
       if (count > busiestDay.count) busiestDay = { date, count };
@@ -526,7 +518,7 @@ const CricketStats = (() => {
   }
 
   /**
-   * Compute Individual Player Yearly Wrap.
+   * Compute Individual Player Yearly Wrap (with Batting & Bowling Matchup Rivalries).
    */
   function computeYearlyWrap(allMatches, year, playerName) {
     const yearMatches = allMatches.filter(
@@ -626,6 +618,8 @@ const CricketStats = (() => {
     const synergyMap = {};
     const dismissedBy = {};
     const dismissedVictims = {};
+    const batVsBowler = {}; // bowler -> { name, innings, runs }
+    const bowlVsBatter = {}; // batter -> { name, innings, runs, balls }
 
     yearMatches.forEach((m) => {
       const teamA = (m.teamA && m.teamA.players) || [];
@@ -657,7 +651,11 @@ const CricketStats = (() => {
       }
 
       (m.innings || []).forEach((inn) => {
-        (inn.batting || []).forEach((b) => {
+        const batters = inn.batting || [];
+        const bowlers = inn.bowling || [];
+
+        // Dismissal rivalries
+        batters.forEach((b) => {
           if (b.out && b.dismissal && b.dismissal.bowler) {
             if (b.player === playerName) {
               const bowler = b.dismissal.bowler;
@@ -669,6 +667,37 @@ const CricketStats = (() => {
             }
           }
         });
+
+        // Batting matchup: playerName's runs in innings where each opposing bowler bowled
+        const myBat = batters.find((b) => b.player === playerName);
+        if (myBat && (myBat.balls > 0 || myBat.runs > 0 || myBat.out)) {
+          bowlers.forEach((bw) => {
+            if (bw.player && bw.player !== playerName) {
+              if (!batVsBowler[bw.player]) {
+                batVsBowler[bw.player] = { name: bw.player, innings: 0, runs: 0 };
+              }
+              batVsBowler[bw.player].innings += 1;
+              batVsBowler[bw.player].runs += myBat.runs || 0;
+            }
+          });
+        }
+
+        // Bowling matchup: playerName's economy in innings where each opposing batter batted
+        const myBowl = bowlers.find((bw) => bw.player === playerName);
+        if (myBowl && oversToBalls(myBowl.overs) > 0) {
+          const myBalls = oversToBalls(myBowl.overs);
+          const myRuns = myBowl.runs || 0;
+          batters.forEach((b) => {
+            if (b.player && b.player !== playerName && (b.balls > 0 || b.runs > 0 || b.out)) {
+              if (!bowlVsBatter[b.player]) {
+                bowlVsBatter[b.player] = { name: b.player, innings: 0, runs: 0, balls: 0 };
+              }
+              bowlVsBatter[b.player].innings += 1;
+              bowlVsBatter[b.player].runs += myRuns;
+              bowlVsBatter[b.player].balls += myBalls;
+            }
+          });
+        }
       });
     });
 
@@ -690,6 +719,23 @@ const CricketStats = (() => {
     const topOpponent = getTopPair(opponents);
     const nemesis = getTopPair(dismissedBy);
     const favoriteVictim = getTopPair(dismissedVictims);
+
+    // Batting matchup winners (most runs & least runs avg)
+    const batMatchups = Object.values(batVsBowler).map((x) => ({
+      ...x,
+      avg: x.runs / x.innings,
+      avgDisplay: (x.runs / x.innings).toFixed(1)
+    }));
+    const mostRunsAgainst = [...batMatchups].sort((a, b) => b.runs - a.runs || b.avg - a.avg)[0] || null;
+    const leastRunsAgainst = [...batMatchups].sort((a, b) => a.avg - b.avg || a.runs - b.runs)[0] || null;
+
+    // Bowling matchup winners (most expensive & most economical)
+    const bowlMatchups = Object.values(bowlVsBatter).map((x) => {
+      const econ = x.runs / (x.balls / 6);
+      return { ...x, econ, econDisplay: econ.toFixed(2) };
+    });
+    const mostExpensiveAgainst = [...bowlMatchups].sort((a, b) => b.econ - a.econ || b.runs - a.runs)[0] || null;
+    const mostEconomicalAgainst = [...bowlMatchups].sort((a, b) => a.econ - b.econ || a.runs - b.runs)[0] || null;
 
     const synergyList = Object.values(synergyMap).map((s) => ({
       ...s,
@@ -725,6 +771,10 @@ const CricketStats = (() => {
       topOpponent,
       nemesis,
       favoriteVictim,
+      mostRunsAgainst,
+      leastRunsAgainst,
+      mostExpensiveAgainst,
+      mostEconomicalAgainst,
       bestSynergy,
       busiestDay
     };

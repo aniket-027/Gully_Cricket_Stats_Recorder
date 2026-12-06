@@ -59,9 +59,6 @@
     });
   }
 
-  /**
-   * Generic sorter helper for table rows.
-   */
   function sortList(list, sortState) {
     const { key, dir } = sortState;
     const mult = dir === "asc" ? 1 : -1;
@@ -91,7 +88,6 @@
           state.dir = state.dir === "desc" ? "asc" : "desc";
         } else {
           state.key = key;
-          // Default ascending for economy & name, descending for everything else
           state.dir = key === "economyNum" || key === "name" ? "asc" : "desc";
         }
         rerenderFn();
@@ -562,9 +558,9 @@
   }
 
   /* ==========================
-     VIEW 6: YEARLY WRAP
+     VIEW 6: YEARLY WRAP (GROUP + INDIVIDUAL)
      ========================== */
-  function renderWrap(selectedYear, selectedPlayer) {
+  function renderWrap(selectedYear, selectedPlayer, mode = "group") {
     updateNavHighlight("wrap");
 
     const years = Array.from(
@@ -588,8 +584,6 @@
         ? selectedPlayer
         : playersInYear[0];
 
-    const wrap = CricketStats.computeYearlyWrap(matchesData, year, playerName);
-
     const yearOptions = years
       .map((y) => `<option value="${esc(y)}" ${y === year ? "selected" : ""}>${esc(y)}</option>`)
       .join("");
@@ -598,51 +592,147 @@
       .map((name) => `<option value="${esc(name)}" ${name === playerName ? "selected" : ""}>${esc(name)}</option>`)
       .join("");
 
-    const teammateText =
-      wrap.topTeammate.count > 0
-        ? `${wrap.topTeammate.names.join(", ")} (${wrap.topTeammate.count} ${wrap.topTeammate.count === 1 ? "match" : "matches"})`
-        : "None recorded";
+    let slidesHtml = "";
 
-    const opponentText =
-      wrap.topOpponent.count > 0
-        ? `${wrap.topOpponent.names.join(", ")} (${wrap.topOpponent.count} ${wrap.topOpponent.count === 1 ? "match" : "matches"})`
-        : "None recorded";
+    if (mode === "group") {
+      const g = CricketStats.computeGroupYearlyWrap(matchesData, year);
+      const formatWinners = (award, unit) => {
+        if (!award.winners.length) return "-";
+        const names = award.winners.map((p) => p.name).join(", ");
+        return `${names} (${award.value} ${unit})`;
+      };
 
-    const nemesisText =
-      wrap.nemesis.count > 0
-        ? `${wrap.nemesis.names.join(", ")} (dismissed you ${wrap.nemesis.count} ${wrap.nemesis.count === 1 ? "time" : "times"})`
-        : "Nobody — you've stayed unbeaten against bowlers!";
+      const bestKnockText = g.bestKnock
+        ? `${g.bestKnock.player}: ${g.bestKnock.runs}${g.bestKnock.out ? "" : "*"} (${g.bestKnock.balls}b) on ${formatDateReadable(g.bestKnock.date)}`
+        : "No innings recorded";
 
-    const victimText =
-      wrap.favoriteVictim.count > 0
-        ? `${wrap.favoriteVictim.names.join(", ")} (you got them out ${wrap.favoriteVictim.count} ${wrap.favoriteVictim.count === 1 ? "time" : "times"})`
-        : "No bowling dismissals recorded yet.";
+      const bestSpellText = g.bestSpell
+        ? `${g.bestSpell.player}: ${g.bestSpell.wickets}/${g.bestSpell.runs} on ${formatDateReadable(g.bestSpell.date)}`
+        : "No bowling spells recorded";
 
-    const synergyHtml = wrap.bestSynergy
-      ? `<div class="slide-big">${esc(wrap.bestSynergy.name)}</div>
-         <p class="slide-text"><strong>${wrap.bestSynergy.winPct}% win rate</strong> together (${wrap.bestSynergy.wins}/${wrap.bestSynergy.matches} won) &bull; You average <strong>${wrap.bestSynergy.avgFP} FP</strong> when teamed up.</p>`
-      : `<p class="slide-text">Play more matches to unlock your best synergy partner!</p>`;
+      const highTeamText = g.highestTeam
+        ? `${g.highestTeam.team} — ${g.highestTeam.runs}/${g.highestTeam.wickets} (${g.highestTeam.overs} ov)`
+        : "-";
 
-    const bestDayText = wrap.bestDay
-      ? `On ${formatDateReadable(wrap.bestDay.date)}: ${wrap.bestDay.runs} runs, ${wrap.bestDay.wickets} wicket${wrap.bestDay.wickets === 1 ? "" : "s"}`
-      : "No matches recorded";
+      const lowTeamText = g.lowestTeam
+        ? `${g.lowestTeam.team} — ${g.lowestTeam.runs}/${g.lowestTeam.wickets} (${g.lowestTeam.overs} ov)`
+        : "-";
 
-    appEl.innerHTML = `
-      <h1 class="page-title">${esc(year)} Yearly Wrap</h1>
-      <p class="page-subtitle">Pick a year and player to see their season recap, rivalries, and synergy.</p>
+      const rivalryText = g.biggestRivalry
+        ? `${g.biggestRivalry.bowler} dismissed ${g.biggestRivalry.batter} ${g.biggestRivalry.count} ${g.biggestRivalry.count === 1 ? "time" : "times"}`
+        : "No bowler-batter dismissals recorded yet.";
 
-      <div class="wrap-controls">
-        <div class="control-group">
-          <label for="wrapYear">Select Year</label>
-          <select id="wrapYear">${yearOptions}</select>
-        </div>
-        <div class="control-group">
-          <label for="wrapPlayer">Select Player</label>
-          <select id="wrapPlayer">${playerOptions}</select>
-        </div>
-      </div>
+      const duoText = g.dreamDuo
+        ? `${g.dreamDuo.p1} & ${g.dreamDuo.p2} — ${g.dreamDuo.wins}/${g.dreamDuo.matches} wins (${g.dreamDuo.winPct}%)`
+        : "Not enough matches yet.";
 
-      <div class="wrap-slides">
+      slidesHtml = `
+        <article class="wrap-slide">
+          <div class="slide-step">Slide 1 of 8 &bull; Whole Squad in ${esc(year)}</div>
+          <div class="slide-title">The Season in Numbers</div>
+          <div class="slide-mini-grid">
+            <div class="mini-box"><div class="mini-val">${g.groupTotals.totalMatches}</div><div class="mini-lbl">Matches</div></div>
+            <div class="mini-box"><div class="mini-val">${g.groupTotals.totalDays}</div><div class="mini-lbl">Match Days</div></div>
+            <div class="mini-box"><div class="mini-val">${g.groupTotals.totalPlayers}</div><div class="mini-lbl">Players</div></div>
+          </div>
+        </article>
+
+        <article class="wrap-slide slide-gold">
+          <div class="slide-step">Slide 2 of 8 &bull; Combined Firepower</div>
+          <div class="slide-title">Total Squad Damage</div>
+          <div class="slide-mini-grid">
+            <div class="mini-box"><div class="mini-val">${g.groupTotals.totalRuns}</div><div class="mini-lbl">Runs</div></div>
+            <div class="mini-box"><div class="mini-val">${g.groupTotals.totalWickets}</div><div class="mini-lbl">Wickets</div></div>
+            <div class="mini-box"><div class="mini-val">${g.groupTotals.totalSixes}</div><div class="mini-lbl">Sixes</div></div>
+          </div>
+          <p class="slide-subtext" style="margin-top:0.65rem;">
+            Plus <strong>${g.groupTotals.totalFours}</strong> fours and <strong>${g.groupTotals.totalCatches}</strong> catches across the year.
+          </p>
+        </article>
+
+        <article class="wrap-slide slide-cyan">
+          <div class="slide-step">Slide 3 of 8 &bull; End-of-Year Honors</div>
+          <div class="slide-title">${esc(year)} Season Awards</div>
+          <div class="award-list">
+            <div class="award-row"><span class="award-label">Fantasy MVP</span><span class="award-winner">${esc(formatWinners(g.mvp, "FP"))}</span></div>
+            <div class="award-row"><span class="award-label">Top Run Scorer</span><span class="award-winner">${esc(formatWinners(g.topRuns, "runs"))}</span></div>
+            <div class="award-row"><span class="award-label">Top Wicket Taker</span><span class="award-winner">${esc(formatWinners(g.topWickets, "wkts"))}</span></div>
+            <div class="award-row"><span class="award-label">Sixes King</span><span class="award-winner">${esc(formatWinners(g.topSixes, "6s"))}</span></div>
+            <div class="award-row"><span class="award-label">Safe Hands</span><span class="award-winner">${esc(formatWinners(g.topCatches, "catches"))}</span></div>
+          </div>
+        </article>
+
+        <article class="wrap-slide">
+          <div class="slide-step">Slide 4 of 8 &bull; Standout Performances</div>
+          <div class="slide-title">Best Individual Knock &amp; Spell</div>
+          <p class="slide-text"><strong>Highest Score:</strong> ${esc(bestKnockText)}</p>
+          <p class="slide-text" style="margin-top:0.5rem;"><strong>Best Bowling:</strong> ${esc(bestSpellText)}</p>
+        </article>
+
+        <article class="wrap-slide slide-gold">
+          <div class="slide-step">Slide 5 of 8 &bull; Extremes</div>
+          <div class="slide-title">Highest &amp; Lowest Team Totals</div>
+          <p class="slide-text"><strong>Highest Total:</strong> ${esc(highTeamText)}</p>
+          <p class="slide-text" style="margin-top:0.5rem;"><strong>Lowest Total:</strong> ${esc(lowTeamText)}</p>
+        </article>
+
+        <article class="wrap-slide slide-danger">
+          <div class="slide-step">Slide 6 of 8 &bull; Head-to-Head</div>
+          <div class="slide-title">Biggest Rivalry of ${esc(year)}</div>
+          <div class="slide-big">${esc(rivalryText)}</div>
+          <p class="slide-subtext">Most frequent bowler-over-batter dismissal in the squad.</p>
+        </article>
+
+        <article class="wrap-slide slide-cyan">
+          <div class="slide-step">Slide 7 of 8 &bull; Squad Chemistry</div>
+          <div class="slide-title">Dream Duo of the Year</div>
+          <div class="slide-big">${esc(duoText)}</div>
+          <p class="slide-subtext">Winningest teammate pairing across ${esc(year)}.</p>
+        </article>
+
+        <article class="wrap-slide">
+          <div class="slide-step">Slide 8 of 8 &bull; Iron Man &amp; Marathon Day</div>
+          <div class="slide-title">Most Dedicated</div>
+          <p class="slide-text"><strong>Iron Man:</strong> ${esc(formatWinners(g.ironMan, "matches"))}</p>
+          <p class="slide-text" style="margin-top:0.45rem;"><strong>Most POTM Awards:</strong> ${esc(formatWinners(g.topPotm, "POTM"))}</p>
+          <p class="slide-subtext" style="margin-top:0.65rem;">
+            Busiest match day: <strong>${esc(formatDateReadable(g.busiestDay.date))}</strong> (${g.busiestDay.count} ${g.busiestDay.count === 1 ? "match" : "matches"}).
+          </p>
+        </article>
+      `;
+    } else {
+      const wrap = CricketStats.computeYearlyWrap(matchesData, year, playerName);
+
+      const teammateText =
+        wrap.topTeammate.count > 0
+          ? `${wrap.topTeammate.names.join(", ")} (${wrap.topTeammate.count} ${wrap.topTeammate.count === 1 ? "match" : "matches"})`
+          : "None recorded";
+
+      const opponentText =
+        wrap.topOpponent.count > 0
+          ? `${wrap.topOpponent.names.join(", ")} (${wrap.topOpponent.count} ${wrap.topOpponent.count === 1 ? "match" : "matches"})`
+          : "None recorded";
+
+      const nemesisText =
+        wrap.nemesis.count > 0
+          ? `${wrap.nemesis.names.join(", ")} (dismissed you ${wrap.nemesis.count} ${wrap.nemesis.count === 1 ? "time" : "times"})`
+          : "Nobody — you've stayed unbeaten against bowlers!";
+
+      const victimText =
+        wrap.favoriteVictim.count > 0
+          ? `${wrap.favoriteVictim.names.join(", ")} (you got them out ${wrap.favoriteVictim.count} ${wrap.favoriteVictim.count === 1 ? "time" : "times"})`
+          : "No bowling dismissals recorded yet.";
+
+      const synergyHtml = wrap.bestSynergy
+        ? `<div class="slide-big">${esc(wrap.bestSynergy.name)}</div>
+           <p class="slide-text"><strong>${wrap.bestSynergy.winPct}% win rate</strong> together (${wrap.bestSynergy.wins}/${wrap.bestSynergy.matches} won) &bull; You average <strong>${wrap.bestSynergy.avgFP} FP</strong> when teamed up.</p>`
+        : `<p class="slide-text">Play more matches to unlock your best synergy partner!</p>`;
+
+      const bestDayText = wrap.bestDay
+        ? `On ${formatDateReadable(wrap.bestDay.date)}: ${wrap.bestDay.runs} runs, ${wrap.bestDay.wickets} wicket${wrap.bestDay.wickets === 1 ? "" : "s"}`
+        : "No matches recorded";
+
+      slidesHtml = `
         <article class="wrap-slide">
           <div class="slide-step">Slide 1 of 10 &bull; The Squad in ${esc(year)}</div>
           <div class="slide-title">Group Activity</div>
@@ -720,15 +810,51 @@
             Busiest match day: <strong>${esc(formatDateReadable(wrap.busiestDay.date))}</strong> (${wrap.busiestDay.count} ${wrap.busiestDay.count === 1 ? "match" : "matches"}).
           </p>
         </article>
+      `;
+    }
+
+    appEl.innerHTML = `
+      <h1 class="page-title">${esc(year)} Yearly Wrap</h1>
+      <p class="page-subtitle">Switch between the Whole Group recap and Individual Player wraps.</p>
+
+      <div class="mode-toggle">
+        <button class="mode-btn ${mode === "group" ? "active" : ""}" id="btnGroupWrap">Whole Group</button>
+        <button class="mode-btn ${mode === "player" ? "active" : ""}" id="btnPlayerWrap">Individual Player</button>
       </div>
+
+      <div class="wrap-controls">
+        <div class="control-group">
+          <label for="wrapYear">Select Year</label>
+          <select id="wrapYear">${yearOptions}</select>
+        </div>
+        ${
+          mode === "player"
+            ? `<div class="control-group">
+                 <label for="wrapPlayer">Select Player</label>
+                 <select id="wrapPlayer">${playerOptions}</select>
+               </div>`
+            : ""
+        }
+      </div>
+
+      <div class="wrap-slides">${slidesHtml}</div>
     `;
 
+    document.getElementById("btnGroupWrap").addEventListener("click", () => {
+      renderWrap(year, playerName, "group");
+    });
+    document.getElementById("btnPlayerWrap").addEventListener("click", () => {
+      renderWrap(year, playerName, "player");
+    });
     document.getElementById("wrapYear").addEventListener("change", (e) => {
-      renderWrap(e.target.value, null);
+      renderWrap(e.target.value, null, mode);
     });
-    document.getElementById("wrapPlayer").addEventListener("change", (e) => {
-      renderWrap(year, e.target.value);
-    });
+    const playerSel = document.getElementById("wrapPlayer");
+    if (playerSel) {
+      playerSel.addEventListener("change", (e) => {
+        renderWrap(year, e.target.value, "player");
+      });
+    }
   }
 
   /* ==========================
@@ -748,7 +874,7 @@
     } else if (path === "player" && param) {
       renderPlayer(decodeURIComponent(param));
     } else if (path === "wrap") {
-      renderWrap();
+      renderWrap(null, null, "group");
     } else {
       renderLeaderboard();
     }

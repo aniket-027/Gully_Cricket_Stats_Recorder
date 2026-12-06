@@ -778,7 +778,7 @@
           <p class="slide-text">${esc(wrap.personality.reason)}</p>
         </article>
 
-      <article class="wrap-slide slide-danger">
+        <article class="wrap-slide slide-danger">
           <div class="slide-step">Slide 7 of 10 &bull; Rivalries &amp; Matchups</div>
           <div class="slide-title">Head-to-Head Battles</div>
           <div class="award-list">

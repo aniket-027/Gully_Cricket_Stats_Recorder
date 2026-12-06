@@ -38,10 +38,6 @@ const CricketStats = (() => {
     return Array.from(set);
   }
 
-  /**
-   * Determine winning team name for a match from result text or innings scores.
-   * Returns null for ties / no-result.
-   */
   function getMatchWinner(match) {
     const res = String(match.result || "").toLowerCase();
     if (res.includes("tie") || res.includes("tied") || res.includes("draw") || res.includes("no result")) {
@@ -52,7 +48,6 @@ const CricketStats = (() => {
     if (nameA && res.includes(nameA.toLowerCase()) && res.includes("won")) return nameA;
     if (nameB && res.includes(nameB.toLowerCase()) && res.includes("won")) return nameB;
 
-    // Fallback to innings score comparison
     if (match.innings && match.innings.length >= 2) {
       const r1 = match.innings[0].runs || 0;
       const r2 = match.innings[1].runs || 0;
@@ -62,9 +57,6 @@ const CricketStats = (() => {
     return null;
   }
 
-  /**
-   * Compute head-to-head series score(s) for a single match day (e.g., Team A 3 - 2 Team B).
-   */
   function computeDaySeries(dayMatches) {
     const matchups = {};
     dayMatches.forEach((m) => {
@@ -74,13 +66,7 @@ const CricketStats = (() => {
       const key = `${pair[0]}|||${pair[1]}`;
 
       if (!matchups[key]) {
-        matchups[key] = {
-          team1: pair[0],
-          team2: pair[1],
-          wins1: 0,
-          wins2: 0,
-          ties: 0
-        };
+        matchups[key] = { team1: pair[0], team2: pair[1], wins1: 0, wins2: 0, ties: 0 };
       }
       const winner = getMatchWinner(m);
       if (winner === pair[0]) matchups[key].wins1 += 1;
@@ -89,15 +75,8 @@ const CricketStats = (() => {
     });
 
     return Object.values(matchups).map((s) => {
-      // Put the leading team first
       if (s.wins2 > s.wins1) {
-        return {
-          team1: s.team2,
-          team2: s.team1,
-          wins1: s.wins2,
-          wins2: s.wins1,
-          ties: s.ties
-        };
+        return { team1: s.team2, team2: s.team1, wins1: s.wins2, wins2: s.wins1, ties: s.ties };
       }
       return s;
     });
@@ -110,7 +89,6 @@ const CricketStats = (() => {
     const sixes = bat.sixes || 0;
 
     let pts = runs + fours * 1 + sixes * 2;
-
     if (runs >= 40) pts += 15;
     else if (runs >= 25) pts += 8;
     else if (runs >= 15) pts += 4;
@@ -124,7 +102,6 @@ const CricketStats = (() => {
       else if (sr >= 100) pts += 2;
       else if (sr < 50) pts -= 2;
     }
-
     return pts;
   }
 
@@ -134,7 +111,6 @@ const CricketStats = (() => {
     const balls = oversToBalls(bowl.overs);
 
     let pts = wickets * 25;
-
     if (wickets >= 4) pts += 35;
     else if (wickets === 3) pts += 20;
     else if (wickets === 2) pts += 10;
@@ -150,7 +126,6 @@ const CricketStats = (() => {
       else if (econ < 20) pts -= 2;
       else pts -= 4;
     }
-
     return pts;
   }
 
@@ -159,14 +134,7 @@ const CricketStats = (() => {
     const map = {};
 
     players.forEach((name) => {
-      map[name] = {
-        player: name,
-        participation: 4,
-        batting: 0,
-        bowling: 0,
-        fielding: 0,
-        total: 4
-      };
+      map[name] = { player: name, participation: 4, batting: 0, bowling: 0, fielding: 0, total: 4 };
     });
 
     (match.innings || []).forEach((inn) => {
@@ -257,8 +225,7 @@ const CricketStats = (() => {
     matches.forEach((match) => {
       if (match.date) dates.add(match.date);
 
-      const matchPlayers = getMatchPlayers(match);
-      matchPlayers.forEach((name) => {
+      getMatchPlayers(match).forEach((name) => {
         ensurePlayer(name).matches += 1;
       });
 
@@ -379,10 +346,12 @@ const CricketStats = (() => {
     const groupTotals = {
       totalRuns: playerList.reduce((sum, p) => sum + p.runs, 0),
       totalWickets: playerList.reduce((sum, p) => sum + p.wickets, 0),
+      totalFours: playerList.reduce((sum, p) => sum + p.fours, 0),
       totalSixes: playerList.reduce((sum, p) => sum + p.sixes, 0),
       totalCatches: playerList.reduce((sum, p) => sum + p.catches, 0),
       totalMatches: matches.length,
-      totalDays: dates.size
+      totalDays: dates.size,
+      totalPlayers: playerList.length
     };
 
     const battingLeaderboard = playerList.filter((p) => p.battingInnings > 0);
@@ -402,7 +371,162 @@ const CricketStats = (() => {
   }
 
   /**
-   * Compute Yearly Wrap data including Rivalries & Team Synergy.
+   * Compute Whole-Group Yearly Wrap for a specific year.
+   */
+  function computeGroupYearlyWrap(allMatches, year) {
+    const yearMatches = allMatches.filter(
+      (m) => m.date && m.date.startsWith(String(year))
+    );
+    const stats = computeAllStats(yearMatches);
+
+    function topBy(list, getter) {
+      let max = -Infinity;
+      let winners = [];
+      list.forEach((p) => {
+        const val = getter(p);
+        if (val > max) {
+          max = val;
+          winners = [p];
+        } else if (val === max) {
+          winners.push(p);
+        }
+      });
+      return { winners, value: max === -Infinity ? 0 : max };
+    }
+
+    const mvp = topBy(stats.playerList, (p) => p.fantasyPoints);
+    const topRuns = topBy(stats.playerList, (p) => p.runs);
+    const topWickets = topBy(stats.playerList, (p) => p.wickets);
+    const topSixes = topBy(stats.playerList, (p) => p.sixes);
+    const topCatches = topBy(stats.playerList, (p) => p.catches);
+    const ironMan = topBy(stats.playerList, (p) => p.matches);
+    const topPotm = topBy(stats.playerList, (p) => p.potmCount);
+
+    // Best individual knock, best spell, highest/lowest team total, biggest rivalry, dream duo
+    let bestKnock = null;
+    let bestSpell = null;
+    let highestTeam = null;
+    let lowestTeam = null;
+    const rivalryCounts = {}; // "bowler|||batter" -> count
+    const duoCounts = {};     // "p1|||p2" -> { p1, p2, matches, wins }
+    const matchesPerDay = {};
+
+    yearMatches.forEach((m) => {
+      matchesPerDay[m.date] = (matchesPerDay[m.date] || 0) + 1;
+      const winner = getMatchWinner(m);
+
+      // Dream Duo pairs
+      [
+        { name: m.teamA && m.teamA.name, players: (m.teamA && m.teamA.players) || [] },
+        { name: m.teamB && m.teamB.name, players: (m.teamB && m.teamB.players) || [] }
+      ].forEach((team) => {
+        const won = winner && team.name === winner;
+        const ps = team.players;
+        for (let i = 0; i < ps.length; i++) {
+          for (let j = i + 1; j < ps.length; j++) {
+            const pair = [ps[i], ps[j]].sort((a, b) => a.localeCompare(b));
+            const key = `${pair[0]}|||${pair[1]}`;
+            if (!duoCounts[key]) {
+              duoCounts[key] = { p1: pair[0], p2: pair[1], matches: 0, wins: 0 };
+            }
+            duoCounts[key].matches += 1;
+            if (won) duoCounts[key].wins += 1;
+          }
+        }
+      });
+
+      (m.innings || []).forEach((inn) => {
+        const teamScore = {
+          team: inn.team,
+          runs: inn.runs || 0,
+          wickets: inn.wickets || 0,
+          overs: inn.overs || 0,
+          date: m.date
+        };
+        if (!highestTeam || teamScore.runs > highestTeam.runs) highestTeam = teamScore;
+        if (!lowestTeam || teamScore.runs < lowestTeam.runs) lowestTeam = teamScore;
+
+        (inn.batting || []).forEach((b) => {
+          const knock = {
+            player: b.player,
+            runs: b.runs || 0,
+            balls: b.balls || 0,
+            out: b.out,
+            date: m.date
+          };
+          if (
+            !bestKnock ||
+            knock.runs > bestKnock.runs ||
+            (knock.runs === bestKnock.runs && knock.balls < bestKnock.balls)
+          ) {
+            bestKnock = knock;
+          }
+
+          if (b.out && b.dismissal && b.dismissal.bowler) {
+            const key = `${b.dismissal.bowler}|||${b.player}`;
+            rivalryCounts[key] = (rivalryCounts[key] || 0) + 1;
+          }
+        });
+
+        (inn.bowling || []).forEach((bw) => {
+          const spell = {
+            player: bw.player,
+            wickets: bw.wickets || 0,
+            runs: bw.runs || 0,
+            date: m.date
+          };
+          if (isBetterBowling(spell, bestSpell)) {
+            bestSpell = spell;
+          }
+        });
+      });
+    });
+
+    // Biggest rivalry
+    let biggestRivalry = null;
+    Object.entries(rivalryCounts).forEach(([key, count]) => {
+      if (!biggestRivalry || count > biggestRivalry.count) {
+        const [bowler, batter] = key.split("|||");
+        biggestRivalry = { bowler, batter, count };
+      }
+    });
+
+    // Dream duo (highest wins, tie-broken by win %)
+    const duos = Object.values(duoCounts).map((d) => ({
+      ...d,
+      winPct: Math.round((d.wins / d.matches) * 100)
+    }));
+    duos.sort((a, b) => b.wins - a.wins || b.winPct - a.winPct || b.matches - a.matches);
+    const dreamDuo = duos[0] || null;
+
+    // Busiest day
+    let busiestDay = { date: "-", count: 0 };
+    Object.entries(matchesPerDay).forEach(([date, count]) => {
+      if (count > busiestDay.count) busiestDay = { date, count };
+    });
+
+    return {
+      year,
+      groupTotals: stats.groupTotals,
+      mvp,
+      topRuns,
+      topWickets,
+      topSixes,
+      topCatches,
+      ironMan,
+      topPotm,
+      bestKnock,
+      bestSpell,
+      highestTeam,
+      lowestTeam,
+      biggestRivalry,
+      dreamDuo,
+      busiestDay
+    };
+  }
+
+  /**
+   * Compute Individual Player Yearly Wrap.
    */
   function computeYearlyWrap(allMatches, year, playerName) {
     const yearMatches = allMatches.filter(
@@ -418,7 +542,6 @@ const CricketStats = (() => {
         ? `Your ${player.runs} runs this year is enough to win ${matchesWonAlone} matches on your own.`
         : `Zero runs on the board this year — saving all your batting luck for next season.`;
 
-    // Single best day
     const byDate = {};
     yearMatches.forEach((m) => {
       if (!byDate[m.date]) byDate[m.date] = { runs: 0, wickets: 0 };
@@ -442,7 +565,6 @@ const CricketStats = (() => {
       }
     });
 
-    // Boundaries
     let boundaryInfo;
     if (player.sixes === 0 && player.fours === 0) {
       boundaryInfo = { type: "Boundaries", count: 0, label: "ANCHOR" };
@@ -454,7 +576,6 @@ const CricketStats = (() => {
       boundaryInfo = { type: "Fours & Sixes (Tied)", count: player.sixes, label: "BALANCED" };
     }
 
-    // Personality
     const runsArr = stats.playerList.map((p) => p.runs).sort((a, b) => a - b);
     const wktsArr = stats.playerList.map((p) => p.wickets).sort((a, b) => a - b);
     const medianRuns = runsArr[Math.floor(runsArr.length / 2)] || 0;
@@ -500,12 +621,11 @@ const CricketStats = (() => {
       };
     }
 
-    // Teammates, Opponents, Synergy & Rivalries
     const teammates = {};
     const opponents = {};
-    const synergyMap = {}; // teammate -> { matches, wins, totalFP }
-    const dismissedBy = {}; // bowler -> count
-    const dismissedVictims = {}; // batter -> count
+    const synergyMap = {};
+    const dismissedBy = {};
+    const dismissedVictims = {};
 
     yearMatches.forEach((m) => {
       const teamA = (m.teamA && m.teamA.players) || [];
@@ -536,7 +656,6 @@ const CricketStats = (() => {
         });
       }
 
-      // Dismissal rivalries
       (m.innings || []).forEach((inn) => {
         (inn.batting || []).forEach((b) => {
           if (b.out && b.dismissal && b.dismissal.bowler) {
@@ -572,7 +691,6 @@ const CricketStats = (() => {
     const nemesis = getTopPair(dismissedBy);
     const favoriteVictim = getTopPair(dismissedVictims);
 
-    // Best Synergy Partner (highest win %, tie-broken by wins then avg FP)
     const synergyList = Object.values(synergyMap).map((s) => ({
       ...s,
       winPct: Math.round((s.wins / s.matches) * 100),
@@ -586,7 +704,6 @@ const CricketStats = (() => {
     );
     const bestSynergy = synergyList[0] || null;
 
-    // Busiest day
     const matchesPerDay = {};
     yearMatches.forEach((m) => {
       matchesPerDay[m.date] = (matchesPerDay[m.date] || 0) + 1;
@@ -622,6 +739,7 @@ const CricketStats = (() => {
     calcBowlingFantasy,
     computeMatchFantasy,
     computeAllStats,
+    computeGroupYearlyWrap,
     computeYearlyWrap
   };
 })();

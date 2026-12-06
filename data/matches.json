@@ -718,5 +718,491 @@
         ]
       }
     ]
+  },
+  {
+    "id": "2026-11-29-m1",
+    "date": "2026-11-29",
+    "teamA": {
+      "name": "Team Soham P",
+      "players": ["Atharva Godbole", "Soham D", "Aniket I", "Soham P", "Parikshit D", "Aniket P"]
+    },
+    "teamB": {
+      "name": "Team Shantanu",
+      "players": ["Shubhankar", "Srinesh Rao", "Shantanu T", "Siddharth", "Omkar D", "Anuj"]
+    },
+    "result": "Team Shantanu won by 4 wickets",
+    "innings": [
+      {
+        "team": "Team Soham P",
+        "runs": 49,
+        "wickets": 5,
+        "overs": 4,
+        "batting": [
+          {
+            "player": "Atharva Godbole",
+            "runs": 0,
+            "balls": 2,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Omkar D" }
+          },
+          {
+            "player": "Soham D",
+            "runs": 6,
+            "balls": 3,
+            "fours": 0,
+            "sixes": 1,
+            "out": true,
+            "dismissal": { "type": "bowled", "bowler": "Siddharth" }
+          },
+          {
+            "player": "Aniket I",
+            "runs": 2,
+            "balls": 3,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "bowled", "bowler": "Omkar D" }
+          },
+          {
+            "player": "Soham P",
+            "runs": 28,
+            "balls": 12,
+            "fours": 1,
+            "sixes": 3,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Parikshit D",
+            "runs": 4,
+            "balls": 2,
+            "fours": 1,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "stumped", "bowler": "Siddharth" }
+          },
+          {
+            "player": "Aniket P",
+            "runs": 4,
+            "balls": 3,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "bowled", "bowler": "Shantanu T" }
+          }
+        ],
+        "bowling": [
+          { "player": "Omkar D", "overs": 1, "runs": 5, "wickets": 2 },
+          { "player": "Anuj", "overs": 1, "runs": 21, "wickets": 0 },
+          { "player": "Siddharth", "overs": 1, "runs": 17, "wickets": 2 },
+          { "player": "Shantanu T", "overs": 1, "runs": 6, "wickets": 1 }
+        ]
+      },
+      {
+        "team": "Team Shantanu",
+        "runs": 50,
+        "wickets": 2,
+        "overs": 4,
+        "batting": [
+          {
+            "player": "Shubhankar",
+            "runs": 24,
+            "balls": 13,
+            "fours": 1,
+            "sixes": 2,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Atharva Godbole" }
+          },
+          {
+            "player": "Srinesh Rao",
+            "runs": 6,
+            "balls": 5,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Soham P" }
+          },
+          {
+            "player": "Shantanu T",
+            "runs": 2,
+            "balls": 2,
+            "fours": 0,
+            "sixes": 0,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Siddharth",
+            "runs": 16,
+            "balls": 4,
+            "fours": 1,
+            "sixes": 2,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Aniket P", "overs": 1, "runs": 14, "wickets": 0 },
+          { "player": "Soham D", "overs": 1, "runs": 7, "wickets": 0 },
+          { "player": "Soham P", "overs": 1, "runs": 7, "wickets": 1 },
+          { "player": "Atharva Godbole", "overs": 1, "runs": 22, "wickets": 1 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-11-29-m2",
+    "date": "2026-11-29",
+    "teamA": {
+      "name": "Team Shantanu",
+      "players": ["Srinesh Rao", "Shubhankar", "Omkar D", "Siddharth", "Anuj", "Shantanu T"]
+    },
+    "teamB": {
+      "name": "Team Soham P",
+      "players": ["Soham P", "Atharva Godbole", "Aniket P", "Soham D"]
+    },
+    "result": "Team Soham P won by 6 wickets",
+    "innings": [
+      {
+        "team": "Team Shantanu",
+        "runs": 43,
+        "wickets": 4,
+        "overs": 4,
+        "batting": [
+          {
+            "player": "Srinesh Rao",
+            "runs": 0,
+            "balls": 1,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Aniket P" }
+          },
+          {
+            "player": "Shubhankar",
+            "runs": 24,
+            "balls": 11,
+            "fours": 0,
+            "sixes": 2,
+            "out": true,
+            "dismissal": { "type": "stumped", "bowler": "Soham D" }
+          },
+          {
+            "player": "Omkar D",
+            "runs": 3,
+            "balls": 6,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Atharva Godbole" }
+          },
+          {
+            "player": "Siddharth",
+            "runs": 14,
+            "balls": 5,
+            "fours": 0,
+            "sixes": 2,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Soham P" }
+          },
+          {
+            "player": "Anuj",
+            "runs": 1,
+            "balls": 1,
+            "fours": 0,
+            "sixes": 0,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Shantanu T",
+            "runs": 0,
+            "balls": 0,
+            "fours": 0,
+            "sixes": 0,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Aniket P", "overs": 1, "runs": 3, "wickets": 1 },
+          { "player": "Atharva Godbole", "overs": 1, "runs": 6, "wickets": 1 },
+          { "player": "Soham D", "overs": 1, "runs": 19, "wickets": 1 },
+          { "player": "Soham P", "overs": 1, "runs": 15, "wickets": 1 }
+        ]
+      },
+      {
+        "team": "Team Soham P",
+        "runs": 44,
+        "wickets": 0,
+        "overs": 2.2,
+        "batting": [
+          {
+            "player": "Soham P",
+            "runs": 37,
+            "balls": 12,
+            "fours": 0,
+            "sixes": 5,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Atharva Godbole",
+            "runs": 7,
+            "balls": 2,
+            "fours": 0,
+            "sixes": 1,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Shantanu T", "overs": 1, "runs": 24, "wickets": 0 },
+          { "player": "Omkar D", "overs": 1, "runs": 14, "wickets": 0 },
+          { "player": "Shubhankar", "overs": 0.2, "runs": 6, "wickets": 0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-11-29-m3",
+    "date": "2026-11-29",
+    "teamA": {
+      "name": "Team Shantanu",
+      "players": ["Omkar D", "Shubhankar", "Anuj", "Siddharth", "Shantanu T", "Srinesh Rao"]
+    },
+    "teamB": {
+      "name": "Team Soham P",
+      "players": ["Soham P", "Soham D", "Aniket P", "Parikshit D", "Aniket I"]
+    },
+    "result": "Team Shantanu won by 27 runs",
+    "innings": [
+      {
+        "team": "Team Shantanu",
+        "runs": 81,
+        "wickets": 3,
+        "overs": 4,
+        "batting": [
+          {
+            "player": "Omkar D",
+            "runs": 24,
+            "balls": 11,
+            "fours": 0,
+            "sixes": 3,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Soham P" }
+          },
+          {
+            "player": "Shubhankar",
+            "runs": 1,
+            "balls": 2,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Parikshit D" }
+          },
+          {
+            "player": "Anuj",
+            "runs": 38,
+            "balls": 7,
+            "fours": 0,
+            "sixes": 6,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Siddharth",
+            "runs": 12,
+            "balls": 4,
+            "fours": 0,
+            "sixes": 2,
+            "out": true,
+            "dismissal": { "type": "bowled", "bowler": "Soham P" }
+          },
+          {
+            "player": "Shantanu T",
+            "runs": 0,
+            "balls": 1,
+            "fours": 0,
+            "sixes": 0,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Soham D", "overs": 1, "runs": 16, "wickets": 0 },
+          { "player": "Parikshit D", "overs": 1, "runs": 30, "wickets": 1 },
+          { "player": "Aniket I", "overs": 1, "runs": 21, "wickets": 0 },
+          { "player": "Soham P", "overs": 1, "runs": 14, "wickets": 2 }
+        ]
+      },
+      {
+        "team": "Team Soham P",
+        "runs": 54,
+        "wickets": 2,
+        "overs": 4,
+        "batting": [
+          {
+            "player": "Soham P",
+            "runs": 10,
+            "balls": 5,
+            "fours": 0,
+            "sixes": 1,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Srinesh Rao" }
+          },
+          {
+            "player": "Soham D",
+            "runs": 1,
+            "balls": 2,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "bowled", "bowler": "Omkar D" }
+          },
+          {
+            "player": "Aniket P",
+            "runs": 25,
+            "balls": 10,
+            "fours": 0,
+            "sixes": 3,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Parikshit D",
+            "runs": 16,
+            "balls": 8,
+            "fours": 0,
+            "sixes": 2,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Omkar D", "overs": 1, "runs": 11, "wickets": 1 },
+          { "player": "Srinesh Rao", "overs": 1, "runs": 22, "wickets": 1 },
+          { "player": "Shantanu T", "overs": 1, "runs": 7, "wickets": 0 },
+          { "player": "Shubhankar", "overs": 1, "runs": 14, "wickets": 0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-11-29-m4",
+    "date": "2026-11-29",
+    "teamA": {
+      "name": "Team Soham P",
+      "players": ["Soham P", "Atharva Godbole", "Aniket P", "Aniket I", "Parikshit D", "Soham D"]
+    },
+    "teamB": {
+      "name": "Team Shantanu",
+      "players": ["Srinesh Rao", "Shantanu T", "Siddharth", "Shubhankar", "Anuj"]
+    },
+    "result": "Team Shantanu won by 6 wickets",
+    "innings": [
+      {
+        "team": "Team Soham P",
+        "runs": 41,
+        "wickets": 4,
+        "overs": 4,
+        "batting": [
+          {
+            "player": "Soham P",
+            "runs": 19,
+            "balls": 7,
+            "fours": 0,
+            "sixes": 3,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Siddharth" }
+          },
+          {
+            "player": "Atharva Godbole",
+            "runs": 0,
+            "balls": 2,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Shantanu T" }
+          },
+          {
+            "player": "Aniket P",
+            "runs": 5,
+            "balls": 5,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "bowled", "bowler": "Anuj" }
+          },
+          {
+            "player": "Aniket I",
+            "runs": 4,
+            "balls": 3,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Shubhankar" }
+          },
+          {
+            "player": "Parikshit D",
+            "runs": 1,
+            "balls": 3,
+            "fours": 0,
+            "sixes": 0,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Soham D",
+            "runs": 6,
+            "balls": 4,
+            "fours": 0,
+            "sixes": 1,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Shantanu T", "overs": 1, "runs": 14, "wickets": 1 },
+          { "player": "Siddharth", "overs": 1, "runs": 13, "wickets": 1 },
+          { "player": "Shubhankar", "overs": 1, "runs": 7, "wickets": 1 },
+          { "player": "Anuj", "overs": 1, "runs": 7, "wickets": 1 }
+        ]
+      },
+      {
+        "team": "Team Shantanu",
+        "runs": 42,
+        "wickets": 0,
+        "overs": 3.1,
+        "batting": [
+          {
+            "player": "Srinesh Rao",
+            "runs": 24,
+            "balls": 10,
+            "fours": 1,
+            "sixes": 1,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Shantanu T",
+            "runs": 17,
+            "balls": 9,
+            "fours": 0,
+            "sixes": 1,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Soham D", "overs": 1, "runs": 17, "wickets": 0 },
+          { "player": "Aniket P", "overs": 1, "runs": 7, "wickets": 0 },
+          { "player": "Soham P", "overs": 1, "runs": 16, "wickets": 0 },
+          { "player": "Aniket I", "overs": 0.1, "runs": 2, "wickets": 0 }
+        ]
+      }
+    ]
   }
 ]

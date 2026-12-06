@@ -88,10 +88,10 @@ const CricketStats = (() => {
     const fours = bat.fours || 0;
     const sixes = bat.sixes || 0;
 
-    let pts = runs + fours * 1 + sixes * 2;
-    if (runs >= 40) pts += 15;
-    else if (runs >= 25) pts += 8;
-    else if (runs >= 15) pts += 4;
+    if (runs >= 50) pts += 20;
+      else if (runs >= 40) pts += 15;
+      else if (runs >= 30) pts += 10;
+      else if (runs >= 20) pts += 5;
 
     if (bat.out && runs === 0 && balls >= 1) pts -= 3;
 
@@ -110,7 +110,7 @@ const CricketStats = (() => {
     const runs = bowl.runs || 0;
     const balls = oversToBalls(bowl.overs);
 
-    let pts = wickets * 25;
+    let pts = wickets * 20;
     if (wickets >= 4) pts += 35;
     else if (wickets === 3) pts += 20;
     else if (wickets === 2) pts += 10;
@@ -120,11 +120,11 @@ const CricketStats = (() => {
     if (balls > 0) {
       const econ = runs / (balls / 6);
       if (econ < 6) pts += 6;
-      else if (econ < 10) pts += 4;
-      else if (econ < 13) pts += 2;
-      else if (econ < 16) pts += 0;
-      else if (econ < 20) pts -= 2;
-      else pts -= 4;
+      else if (econ < 10) pts += 15;
+      else if (econ < 12) pts += 10;
+      else if (econ < 18) pts += 5;
+      else if (econ < 20) pts -= 5;
+      else pts -= 10;
     }
     return pts;
   }
@@ -150,7 +150,7 @@ const CricketStats = (() => {
           if (!map[fielder]) {
             map[fielder] = { player: fielder, participation: 4, batting: 0, bowling: 0, fielding: 0, total: 4 };
           }
-          if (type === "caught") map[fielder].fielding += 8;
+          if (type === "caught") map[fielder].fielding += 10;
           else if (type === "runout") map[fielder].fielding += 10;
           else if (type === "stumped") map[fielder].fielding += 10;
         }

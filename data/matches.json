@@ -1959,5 +1959,672 @@
         ]
       }
     ]
+  },
+  {
+    "id": "2026-12-13-m1",
+    "date": "2026-12-13",
+    "teamA": {
+      "name": "Team Tatte",
+      "players": ["Atharva Godbole", "Shantanu T", "Soham D", "Anuj"]
+    },
+    "teamB": {
+      "name": "Team Sid",
+      "players": ["Siddharth", "Chinmay", "Aniket P", "Parikshit D", "Anuj S"]
+    },
+    "result": "Team Sid won by 3 wickets",
+    "innings": [
+      {
+        "team": "Team Tatte",
+        "runs": 36,
+        "wickets": 3,
+        "overs": 3.2,
+        "batting": [
+          {
+            "player": "Atharva Godbole",
+            "runs": 13,
+            "balls": 8,
+            "fours": 0,
+            "sixes": 1,
+            "out": true,
+            "dismissal": { "type": "stumped", "bowler": "Anuj S", "fielder": "Parikshit D" }
+          },
+          {
+            "player": "Shantanu T",
+            "runs": 6,
+            "balls": 2,
+            "fours": 0,
+            "sixes": 1,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Parikshit D", "fielder": "Anuj S" }
+          },
+          {
+            "player": "Soham D",
+            "runs": 0,
+            "balls": 1,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Parikshit D", "fielder": "Aniket P" }
+          },
+          {
+            "player": "Anuj",
+            "runs": 12,
+            "balls": 9,
+            "fours": 1,
+            "sixes": 0,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Parikshit D", "overs": 1, "runs": 11, "wickets": 2 },
+          { "player": "Siddharth", "overs": 1, "runs": 11, "wickets": 0 },
+          { "player": "Aniket P", "overs": 1, "runs": 6, "wickets": 0 },
+          { "player": "Anuj S", "overs": 0.2, "runs": 8, "wickets": 1 }
+        ]
+      },
+      {
+        "team": "Team Sid",
+        "runs": 38,
+        "wickets": 1,
+        "overs": 2,
+        "batting": [
+          {
+            "player": "Siddharth",
+            "runs": 27,
+            "balls": 9,
+            "fours": 1,
+            "sixes": 3,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Shantanu T", "fielder": "Shantanu T" }
+          },
+          {
+            "player": "Chinmay",
+            "runs": 1,
+            "balls": 1,
+            "fours": 0,
+            "sixes": 0,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Aniket P",
+            "runs": 8,
+            "balls": 2,
+            "fours": 0,
+            "sixes": 1,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Soham D", "overs": 1, "runs": 20, "wickets": 0 },
+          { "player": "Shantanu T", "overs": 1, "runs": 18, "wickets": 1 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-13-m2",
+    "date": "2026-12-13",
+    "teamA": {
+      "name": "Team Sid",
+      "players": ["Aniket P", "Chinmay", "Anuj S", "Siddharth", "Parikshit D"]
+    },
+    "teamB": {
+      "name": "Team Tatte",
+      "players": ["Anuj", "Soham D", "Shantanu T", "Atharva Godbole", "Soham F"]
+    },
+    "result": "Team Sid won by 26 runs",
+    "innings": [
+      {
+        "team": "Team Sid",
+        "runs": 64,
+        "wickets": 3,
+        "overs": 4,
+        "batting": [
+          {
+            "player": "Aniket P",
+            "runs": 14,
+            "balls": 4,
+            "fours": 0,
+            "sixes": 2,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Anuj", "fielder": "Atharva Godbole" }
+          },
+          {
+            "player": "Chinmay",
+            "runs": 0,
+            "balls": 1,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Anuj", "fielder": "Shantanu T" }
+          },
+          {
+            "player": "Anuj S",
+            "runs": 28,
+            "balls": 12,
+            "fours": 1,
+            "sixes": 3,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Siddharth",
+            "runs": 8,
+            "balls": 4,
+            "fours": 0,
+            "sixes": 1,
+            "out": true,
+            "dismissal": { "type": "runout", "fielder": "Soham D" }
+          },
+          {
+            "player": "Parikshit D",
+            "runs": 14,
+            "balls": 3,
+            "fours": 0,
+            "sixes": 2,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Anuj", "overs": 1, "runs": 15, "wickets": 2 },
+          { "player": "Atharva Godbole", "overs": 1, "runs": 21, "wickets": 0 },
+          { "player": "Soham D", "overs": 1, "runs": 6, "wickets": 0 },
+          { "player": "Shantanu T", "overs": 1, "runs": 22, "wickets": 0 }
+        ]
+      },
+      {
+        "team": "Team Tatte",
+        "runs": 38,
+        "wickets": 4,
+        "overs": 2.5,
+        "batting": [
+          {
+            "player": "Anuj",
+            "runs": 2,
+            "balls": 2,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Chinmay", "fielder": "Aniket P" }
+          },
+          {
+            "player": "Soham D",
+            "runs": 18,
+            "balls": 8,
+            "fours": 0,
+            "sixes": 2,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Aniket P", "fielder": "Anuj S" }
+          },
+          {
+            "player": "Shantanu T",
+            "runs": 16,
+            "balls": 6,
+            "fours": 0,
+            "sixes": 2,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Siddharth", "fielder": "Anuj S" }
+          },
+          {
+            "player": "Atharva Godbole",
+            "runs": 0,
+            "balls": 1,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Siddharth", "fielder": "Chinmay" }
+          },
+          {
+            "player": "Soham F",
+            "runs": 0,
+            "balls": 0,
+            "fours": 0,
+            "sixes": 0,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Chinmay", "overs": 1, "runs": 16, "wickets": 1 },
+          { "player": "Siddharth", "overs": 1, "runs": 4, "wickets": 2 },
+          { "player": "Aniket P", "overs": 0.5, "runs": 18, "wickets": 1 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-13-m3",
+    "date": "2026-12-13",
+    "teamA": {
+      "name": "Team Sid",
+      "players": ["Aniket P", "Chinmay", "Siddharth", "Anuj S", "Parikshit D"]
+    },
+    "teamB": {
+      "name": "Team Tatte",
+      "players": ["Anuj", "Atharva Godbole", "Shantanu T", "Soham D"]
+    },
+    "result": "Team Sid won by 23 runs",
+    "innings": [
+      {
+        "team": "Team Sid",
+        "runs": 73,
+        "wickets": 2,
+        "overs": 4,
+        "batting": [
+          {
+            "player": "Aniket P",
+            "runs": 34,
+            "balls": 9,
+            "fours": 0,
+            "sixes": 5,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Chinmay",
+            "runs": 7,
+            "balls": 4,
+            "fours": 0,
+            "sixes": 1,
+            "out": true,
+            "dismissal": { "type": "bowled", "bowler": "Shantanu T" }
+          },
+          {
+            "player": "Siddharth",
+            "runs": 8,
+            "balls": 3,
+            "fours": 0,
+            "sixes": 1,
+            "out": true,
+            "dismissal": { "type": "bowled", "bowler": "Shantanu T" }
+          },
+          {
+            "player": "Anuj S",
+            "runs": 22,
+            "balls": 8,
+            "fours": 0,
+            "sixes": 3,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Anuj", "overs": 1, "runs": 26, "wickets": 0 },
+          { "player": "Shantanu T", "overs": 1, "runs": 11, "wickets": 2 },
+          { "player": "Soham D", "overs": 1, "runs": 10, "wickets": 0 },
+          { "player": "Atharva Godbole", "overs": 1, "runs": 26, "wickets": 0 }
+        ]
+      },
+      {
+        "team": "Team Tatte",
+        "runs": 50,
+        "wickets": 0,
+        "overs": 4,
+        "batting": [
+          {
+            "player": "Anuj",
+            "runs": 19,
+            "balls": 10,
+            "fours": 0,
+            "sixes": 1,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Atharva Godbole",
+            "runs": 29,
+            "balls": 14,
+            "fours": 0,
+            "sixes": 3,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Parikshit D", "overs": 1, "runs": 12, "wickets": 0 },
+          { "player": "Siddharth", "overs": 1, "runs": 16, "wickets": 0 },
+          { "player": "Anuj S", "overs": 1, "runs": 8, "wickets": 0 },
+          { "player": "Aniket P", "overs": 1, "runs": 14, "wickets": 0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-13-m4",
+    "date": "2026-12-13",
+    "teamA": {
+      "name": "Team Sid",
+      "players": ["Siddharth", "Chinmay", "Anuj S", "Parikshit D", "Aniket P", "Anuj P"]
+    },
+    "teamB": {
+      "name": "Team Tatte",
+      "players": ["Shantanu T", "Anuj", "Atharva Godbole", "Soham D"]
+    },
+    "result": "Team Tatte won by 6 wickets",
+    "innings": [
+      {
+        "team": "Team Sid",
+        "runs": 29,
+        "wickets": 5,
+        "overs": 3.5,
+        "batting": [
+          {
+            "player": "Siddharth",
+            "runs": 0,
+            "balls": 3,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Shantanu T", "fielder": "Shantanu T" }
+          },
+          {
+            "player": "Chinmay",
+            "runs": 1,
+            "balls": 2,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "bowled", "bowler": "Shantanu T" }
+          },
+          {
+            "player": "Anuj S",
+            "runs": 18,
+            "balls": 11,
+            "fours": 0,
+            "sixes": 1,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Soham D", "fielder": "Anuj" }
+          },
+          {
+            "player": "Parikshit D",
+            "runs": 1,
+            "balls": 4,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Anuj" }
+          },
+          {
+            "player": "Aniket P",
+            "runs": 8,
+            "balls": 3,
+            "fours": 0,
+            "sixes": 1,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Soham D", "fielder": "Anuj" }
+          },
+          {
+            "player": "Anuj P",
+            "runs": 0,
+            "balls": 0,
+            "fours": 0,
+            "sixes": 0,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Shantanu T", "overs": 1, "runs": 3, "wickets": 2 },
+          { "player": "Atharva Godbole", "overs": 1, "runs": 11, "wickets": 0 },
+          { "player": "Anuj", "overs": 1, "runs": 10, "wickets": 1 },
+          { "player": "Soham D", "overs": 0.5, "runs": 5, "wickets": 2 }
+        ]
+      },
+      {
+        "team": "Team Tatte",
+        "runs": 34,
+        "wickets": 0,
+        "overs": 1.3,
+        "batting": [
+          {
+            "player": "Shantanu T",
+            "runs": 18,
+            "balls": 6,
+            "fours": 0,
+            "sixes": 2,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Anuj",
+            "runs": 14,
+            "balls": 3,
+            "fours": 0,
+            "sixes": 2,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Parikshit D", "overs": 1, "runs": 21, "wickets": 0 },
+          { "player": "Siddharth", "overs": 0.3, "runs": 13, "wickets": 0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-13-m5",
+    "date": "2026-12-13",
+    "teamA": {
+      "name": "Team Sid",
+      "players": ["Aniket P", "Chinmay", "Siddharth", "Anuj S", "Parikshit D"]
+    },
+    "teamB": {
+      "name": "Team Tatte",
+      "players": ["Shantanu T", "Soham D", "Atharva Godbole", "Anuj"]
+    },
+    "result": "Team Tatte won by 3 wickets",
+    "innings": [
+      {
+        "team": "Team Sid",
+        "runs": 66,
+        "wickets": 5,
+        "overs": 4,
+        "batting": [
+          {
+            "player": "Aniket P",
+            "runs": 15,
+            "balls": 6,
+            "fours": 0,
+            "sixes": 2,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Soham D", "fielder": "Shantanu T" }
+          },
+          {
+            "player": "Chinmay",
+            "runs": 4,
+            "balls": 5,
+            "fours": 1,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "stumped", "bowler": "Shantanu T", "fielder": "Shantanu T" }
+          },
+          {
+            "player": "Siddharth",
+            "runs": 0,
+            "balls": 1,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Soham D", "fielder": "Atharva Godbole" }
+          },
+          {
+            "player": "Anuj S",
+            "runs": 28,
+            "balls": 9,
+            "fours": 0,
+            "sixes": 4,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Atharva Godbole", "fielder": "Atharva Godbole" }
+          },
+          {
+            "player": "Parikshit D",
+            "runs": 8,
+            "balls": 4,
+            "fours": 0,
+            "sixes": 1,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Anuj", "fielder": "Shantanu T" }
+          }
+        ],
+        "bowling": [
+          { "player": "Soham D", "overs": 1, "runs": 21, "wickets": 2 },
+          { "player": "Shantanu T", "overs": 1, "runs": 7, "wickets": 1 },
+          { "player": "Anuj", "overs": 1, "runs": 12, "wickets": 1 },
+          { "player": "Atharva Godbole", "overs": 1, "runs": 26, "wickets": 1 }
+        ]
+      },
+      {
+        "team": "Team Tatte",
+        "runs": 71,
+        "wickets": 1,
+        "overs": 3.2,
+        "batting": [
+          {
+            "player": "Shantanu T",
+            "runs": 12,
+            "balls": 5,
+            "fours": 0,
+            "sixes": 1,
+            "out": true,
+            "dismissal": { "type": "runout", "fielder": "Anuj S" }
+          },
+          {
+            "player": "Soham D",
+            "runs": 53,
+            "balls": 16,
+            "fours": 0,
+            "sixes": 8,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Atharva Godbole",
+            "runs": 0,
+            "balls": 0,
+            "fours": 0,
+            "sixes": 0,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Chinmay", "overs": 1, "runs": 22, "wickets": 0 },
+          { "player": "Siddharth", "overs": 1, "runs": 25, "wickets": 0 },
+          { "player": "Aniket P", "overs": 1, "runs": 18, "wickets": 0 },
+          { "player": "Anuj S", "overs": 0.2, "runs": 6, "wickets": 0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-13-m6",
+    "date": "2026-12-13",
+    "teamA": {
+      "name": "Team Tatte",
+      "players": ["Atharva Godbole", "Anuj", "Shantanu T", "Soham D"]
+    },
+    "teamB": {
+      "name": "Team Sid",
+      "players": ["Aniket P", "Siddharth", "Parikshit D", "Anuj S"]
+    },
+    "result": "Match tied",
+    "innings": [
+      {
+        "team": "Team Tatte",
+        "runs": 47,
+        "wickets": 2,
+        "overs": 4,
+        "batting": [
+          {
+            "player": "Atharva Godbole",
+            "runs": 0,
+            "balls": 2,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Anuj S", "fielder": "Siddharth" }
+          },
+          {
+            "player": "Anuj",
+            "runs": 2,
+            "balls": 4,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Aniket P", "fielder": "Anuj S" }
+          },
+          {
+            "player": "Shantanu T",
+            "runs": 19,
+            "balls": 9,
+            "fours": 0,
+            "sixes": 2,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Soham D",
+            "runs": 24,
+            "balls": 9,
+            "fours": 0,
+            "sixes": 3,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Anuj S", "overs": 1, "runs": 4, "wickets": 1 },
+          { "player": "Aniket P", "overs": 1, "runs": 5, "wickets": 1 },
+          { "player": "Parikshit D", "overs": 1, "runs": 15, "wickets": 0 },
+          { "player": "Siddharth", "overs": 1, "runs": 23, "wickets": 0 }
+        ]
+      },
+      {
+        "team": "Team Sid",
+        "runs": 47,
+        "wickets": 1,
+        "overs": 4,
+        "batting": [
+          {
+            "player": "Aniket P",
+            "runs": 35,
+            "balls": 15,
+            "fours": 0,
+            "sixes": 3,
+            "out": false,
+            "dismissal": null
+          },
+          {
+            "player": "Siddharth",
+            "runs": 7,
+            "balls": 7,
+            "fours": 0,
+            "sixes": 0,
+            "out": true,
+            "dismissal": { "type": "caught", "bowler": "Atharva Godbole", "fielder": "Shantanu T" }
+          },
+          {
+            "player": "Parikshit D",
+            "runs": 0,
+            "balls": 2,
+            "fours": 0,
+            "sixes": 0,
+            "out": false,
+            "dismissal": null
+          }
+        ],
+        "bowling": [
+          { "player": "Shantanu T", "overs": 1, "runs": 9, "wickets": 0 },
+          { "player": "Anuj", "overs": 1, "runs": 21, "wickets": 0 },
+          { "player": "Soham D", "overs": 1, "runs": 6, "wickets": 0 },
+          { "player": "Atharva Godbole", "overs": 1, "runs": 11, "wickets": 1 }
+        ]
+      }
+    ]
   }
 ]

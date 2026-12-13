@@ -1969,7 +1969,7 @@
     },
     "teamB": {
       "name": "Team Sid",
-      "players": ["Siddharth", "Chinmay", "Aniket P", "Parikshit D", "Anuj S"]
+      "players": ["Siddharth", "Chinmay", "Aniket P", "Parikshit", "Anuj S"]
     },
     "result": "Team Sid won by 3 wickets",
     "innings": [
@@ -1986,7 +1986,7 @@
             "fours": 0,
             "sixes": 1,
             "out": true,
-            "dismissal": { "type": "stumped", "bowler": "Anuj S", "fielder": "Parikshit D" }
+            "dismissal": { "type": "stumped", "bowler": "Anuj S", "fielder": "Parikshit" }
           },
           {
             "player": "Shantanu T",
@@ -1995,7 +1995,7 @@
             "fours": 0,
             "sixes": 1,
             "out": true,
-            "dismissal": { "type": "caught", "bowler": "Parikshit D", "fielder": "Anuj S" }
+            "dismissal": { "type": "caught", "bowler": "Parikshit", "fielder": "Anuj S" }
           },
           {
             "player": "Soham D",
@@ -2004,7 +2004,7 @@
             "fours": 0,
             "sixes": 0,
             "out": true,
-            "dismissal": { "type": "caught", "bowler": "Parikshit D", "fielder": "Aniket P" }
+            "dismissal": { "type": "caught", "bowler": "Parikshit", "fielder": "Aniket P" }
           },
           {
             "player": "Anuj",
@@ -2017,7 +2017,7 @@
           }
         ],
         "bowling": [
-          { "player": "Parikshit D", "overs": 1, "runs": 11, "wickets": 2 },
+          { "player": "Parikshit", "overs": 1, "runs": 11, "wickets": 2 },
           { "player": "Siddharth", "overs": 1, "runs": 11, "wickets": 0 },
           { "player": "Aniket P", "overs": 1, "runs": 6, "wickets": 0 },
           { "player": "Anuj S", "overs": 0.2, "runs": 8, "wickets": 1 }
@@ -2069,7 +2069,7 @@
     "date": "2026-12-13",
     "teamA": {
       "name": "Team Sid",
-      "players": ["Aniket P", "Chinmay", "Anuj S", "Siddharth", "Parikshit D"]
+      "players": ["Aniket P", "Chinmay", "Anuj S", "Siddharth", "Parikshit"]
     },
     "teamB": {
       "name": "Team Tatte",
@@ -2120,7 +2120,7 @@
             "dismissal": { "type": "runout", "fielder": "Soham D" }
           },
           {
-            "player": "Parikshit D",
+            "player": "Parikshit",
             "runs": 14,
             "balls": 3,
             "fours": 0,
@@ -2201,7 +2201,7 @@
     "date": "2026-12-13",
     "teamA": {
       "name": "Team Sid",
-      "players": ["Aniket P", "Chinmay", "Siddharth", "Anuj S", "Parikshit D"]
+      "players": ["Aniket P", "Chinmay", "Siddharth", "Anuj S", "Parikshit"]
     },
     "teamB": {
       "name": "Team Tatte",
@@ -2285,7 +2285,7 @@
           }
         ],
         "bowling": [
-          { "player": "Parikshit D", "overs": 1, "runs": 12, "wickets": 0 },
+          { "player": "Parikshit", "overs": 1, "runs": 12, "wickets": 0 },
           { "player": "Siddharth", "overs": 1, "runs": 16, "wickets": 0 },
           { "player": "Anuj S", "overs": 1, "runs": 8, "wickets": 0 },
           { "player": "Aniket P", "overs": 1, "runs": 14, "wickets": 0 }
@@ -2298,7 +2298,7 @@
     "date": "2026-12-13",
     "teamA": {
       "name": "Team Sid",
-      "players": ["Siddharth", "Chinmay", "Anuj S", "Parikshit D", "Aniket P", "Anuj P"]
+      "players": ["Siddharth", "Chinmay", "Anuj S", "Parikshit", "Aniket P", "Anuj P"]
     },
     "teamB": {
       "name": "Team Tatte",
@@ -2340,7 +2340,7 @@
             "dismissal": { "type": "caught", "bowler": "Soham D", "fielder": "Anuj" }
           },
           {
-            "player": "Parikshit D",
+            "player": "Parikshit",
             "runs": 1,
             "balls": 4,
             "fours": 0,
@@ -2400,7 +2400,7 @@
           }
         ],
         "bowling": [
-          { "player": "Parikshit D", "overs": 1, "runs": 21, "wickets": 0 },
+          { "player": "Parikshit", "overs": 1, "runs": 21, "wickets": 0 },
           { "player": "Siddharth", "overs": 0.3, "runs": 13, "wickets": 0 }
         ]
       }
@@ -2411,7 +2411,7 @@
     "date": "2026-12-13",
     "teamA": {
       "name": "Team Sid",
-      "players": ["Aniket P", "Chinmay", "Siddharth", "Anuj S", "Parikshit D"]
+      "players": ["Aniket P", "Chinmay", "Siddharth", "Anuj S", "Parikshit"]
     },
     "teamB": {
       "name": "Team Tatte",
@@ -2462,7 +2462,7 @@
             "dismissal": { "type": "caught", "bowler": "Atharva Godbole", "fielder": "Atharva Godbole" }
           },
           {
-            "player": "Parikshit D",
+            "player": "Parikshit",
             "runs": 8,
             "balls": 4,
             "fours": 0,
@@ -2530,7 +2530,7 @@
     },
     "teamB": {
       "name": "Team Sid",
-      "players": ["Aniket P", "Siddharth", "Parikshit D", "Anuj S"]
+      "players": ["Aniket P", "Siddharth", "Parikshit", "Anuj S"]
     },
     "result": "Match tied",
     "innings": [
@@ -2580,7 +2580,7 @@
         "bowling": [
           { "player": "Anuj S", "overs": 1, "runs": 4, "wickets": 1 },
           { "player": "Aniket P", "overs": 1, "runs": 5, "wickets": 1 },
-          { "player": "Parikshit D", "overs": 1, "runs": 15, "wickets": 0 },
+          { "player": "Parikshit", "overs": 1, "runs": 15, "wickets": 0 },
           { "player": "Siddharth", "overs": 1, "runs": 23, "wickets": 0 }
         ]
       },
@@ -2609,7 +2609,7 @@
             "dismissal": { "type": "caught", "bowler": "Atharva Godbole", "fielder": "Shantanu T" }
           },
           {
-            "player": "Parikshit D",
+            "player": "Parikshit",
             "runs": 0,
             "balls": 2,
             "fours": 0,
